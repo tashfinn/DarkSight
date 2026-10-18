@@ -16,6 +16,9 @@ Your clean, production-grade package is compiled and ready:
 
 ## 🌐 Step 2: Open Google Developer Dashboard
 
+- **Live Store Link:** [`https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj`](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
+- **Extension ID:** `mnnemhahgmgloihobklbafgkjalkhddj`
+
 1. Go to the **[Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)**.
 2. Sign in with your Google Developer account.
 3. **If Updating an Existing Item**:

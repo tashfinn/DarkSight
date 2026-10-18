@@ -3,7 +3,9 @@
 # 🛡️ DarkSight v1.5.1
 ### Real-Time Dark Pattern Detector, Manipulative UI Countermeasure Shield & High-Performance Ad Blocker
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.5.1-4285F4?logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore)
+[![Install from Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install_DarkSight-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
+
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.5.1-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3_Certified-blue)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![uBlock Origin Lite DNR Engine](https://img.shields.io/badge/Ad_Blocker-uBlock_Origin_Lite_Rules-red)](https://github.com/gorhill/uBlock)
 [![Zero-Login Cloud AI](https://img.shields.io/badge/Cloud_AI-Zero--Login_Auto-orange)](https://puter.com)
@@ -15,7 +17,7 @@
 
 **DarkSight** is a dual-engine browser defense extension that detects and neutralizes deceptive design patterns (dark patterns), shields users from behavioral manipulation, and blocks intrusive advertisements, tracking scripts, and YouTube video ads in real time.
 
-[Installation](#-installation) • [How to Use](#-how-to-use-darksight) • [Countermeasures](#-three-defensive-countermeasures) • [AI Setup](#-ai-engine-configuration) • [Architecture](#-multi-tier-hybrid-detection-architecture)
+[Add to Chrome](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj) • [Installation](#-installation) • [How to Use](#-how-to-use-darksight) • [Countermeasures](#-three-defensive-countermeasures) • [AI Setup](#-ai-engine-configuration) • [Architecture](#-multi-tier-hybrid-detection-architecture)
 
 </div>
 
@@ -37,7 +39,7 @@ Modern e-commerce and media platforms employ manipulative user interfaces design
 DarkSight is designed to work **completely out of the box** with zero setup required. Once installed, it immediately starts protecting your browsing.
 
 ### 1️⃣ Quick Start (Out of the Box)
-1. **Install and Pin:** Install DarkSight from the Chrome Web Store or load it unpacked. Pin it to your Chrome toolbar.
+1. **Install and Pin:** Install DarkSight directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj) (or load unpacked). Pin the shield icon to your Chrome toolbar.
 2. **Browse Normally:** Visit any e-commerce site (Amazon, AliExpress, Booking.com, Daraz, etc.), streaming site, or news outlet.
 3. **Automatic Shielding:** DarkSight automatically:
    - Scans DOM elements and highlights deceptive countdowns, false stock limits, or manipulative buttons.
@@ -178,7 +180,26 @@ graph TD
 
 ## 🚀 Installation
 
-### From Source (Developer Mode)
+### 🌟 Option 1: Chrome Web Store (Recommended)
+
+Install DarkSight directly from the official Google Chrome Web Store with automatic updates:
+
+<div align="center">
+
+[![Install DarkSight from Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Add_to_Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
+
+👉 **[Direct Store Link: chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)**
+
+</div>
+
+1. Visit the [DarkSight Chrome Web Store Listing](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj).
+2. Click **Add to Chrome**.
+3. Confirm by clicking **Add extension** in the browser prompt.
+4. Pin **DarkSight** to your browser toolbar for instant 1-click access to the dashboard!
+
+---
+
+### Option 2: From Source (Developer Mode)
 1. Clone this repository:
    ```bash
    git clone https://github.com/tashfinn/DarkSight.git
@@ -192,7 +213,9 @@ graph TD
 5. Select the cloned `DarkSight` root folder.
 6. Pin **DarkSight** to your browser toolbar!
 
-### From Release ZIP
+---
+
+### Option 3: From Release ZIP
 1. Download the latest [`darksight-v1.5.1.zip`](https://github.com/tashfinn/DarkSight/releases).
 2. Extract the archive into a local folder.
 3. In `chrome://extensions/`, click **Load unpacked** and select the extracted folder.

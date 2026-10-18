@@ -855,3 +855,20 @@ DarkSight is a Chrome Extension designed to detect Dark Patterns (Deceptive Patt
 - **Next Logical Steps**:
   - Upload `dist/darksight-v1.5.1.zip` to Chrome Web Store Developer Console and update the store listing description.
 
+## Official Chrome Web Store URL Linked in README & Docs (October 18, 2026 - Update 30)
+- **Accomplished**: Linked the live Chrome Web Store extension URL (`https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj`) across all repository entrypoints:
+  1. **README.md Header & Badges**:
+     - Added large prominent "Install DarkSight" shield badge linking directly to the live Chrome Web Store listing.
+     - Updated the header version badge to point directly to the extension item URL.
+     - Added direct "Add to Chrome" quick link to the top navigation.
+  2. **README.md Quick Start**:
+     - Updated step 1 to hyperlink directly to the Chrome Web Store listing.
+  3. **README.md Installation Section**:
+     - Added dedicated **"Option 1: Chrome Web Store (Recommended)"** installation section with direct link, badge, and step-by-step 1-click install instructions.
+  4. **CHROME_WEB_STORE_GUIDE.md**:
+     - Added official live store link and extension ID (`mnnemhahgmgloihobklbafgkjalkhddj`) to Step 2 for quick reference.
+- **Artifacts Saved**: [`README.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/README.md), [`CHROME_WEB_STORE_GUIDE.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/CHROME_WEB_STORE_GUIDE.md), [`PROJECT_LOG.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - Commit and push changes to GitHub (`origin/main`).
+
+
