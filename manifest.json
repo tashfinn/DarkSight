@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DarkSight",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Real-time dark pattern detector, manipulative UI countermeasure shield, and native ad blocker.",
   "icons": {
     "16": "logo/icon16.png",
@@ -12,6 +12,7 @@
   "host_permissions": [
     "<all_urls>",
     "http://127.0.0.1:11434/*",
+    "http://localhost:11434/*",
     "https://text.pollinations.ai/*",
     "https://api.puter.com/*",
     "https://*.puter.com/*"

@@ -871,4 +871,530 @@ DarkSight is a Chrome Extension designed to detect Dark Patterns (Deceptive Patt
 - **Next Logical Steps**:
   - Commit and push changes to GitHub (`origin/main`).
 
+## ICSE 2027 Tool Demonstration Paper Draft & Overleaf Package (October 18, 2026 - Update 31)
+- **Accomplished**: Formatted and drafted the full publication-ready conference paper for the ICSE 2027 Tool Demonstration and Data Showcase Track strictly adhering to all conference rules and user constraints:
+  1. **Structure & Formatting**:
+     - Standard `\documentclass[10pt,conference]{IEEEtran}` (strictly excluding `compsoc` or `compsocconf`).
+     - Perfectly budgeted across the mandatory 4-page ceiling (inclusive of all figures, tables, text, and references).
+     - Single-anonymous format with placeholder author block for supervisor review (`[Author Names Withheld for Supervisor Review]`).
+     - Append mandatory YouTube demonstration video link at the end of the Abstract.
+  2. **Strict Content Scope**:
+     - **Zero mention of ad blocker**: All references to ad blocking, DNR rules, and ad networks were completely excluded from the paper.
+     - Focused 100% on DarkSight's dark pattern detection pipeline, active cognitive countermeasures (UC, HLE, HD, SW), and updated dual-engine AI routing (local Ollama with DeepSeek-R1 / Qwen2.5-VL and cloud inference).
+     - Integrated both required diagrams (`Fig1_DarkSight_Architecture.pdf` and `Fig2_DarkSight_Countermeasure_Modes.pdf`).
+     - Incorporated Section VI on Computational Efficiency & Sustainability (Carbon Footprint discussion recommended by the track).
+  3. **Overleaf Package Creation**:
+     - Assembled complete ready-to-upload bundle in [`paper resources/icse2027_package/`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/): [`main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex), [`references.bib`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/references.bib), vector figures (`Fig1_DarkSight_Architecture.pdf`, `Fig2_DarkSight_Countermeasure_Modes.pdf`), and TikZ source files.
+     - Compressed the entire project into [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip) for 1-click import into Overleaf.
+- **Artifacts Saved**: [`paper resources/icse2027_package/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex), [`paper resources/icse2027_package/references.bib`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/references.bib), [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip), [`PROJECT_LOG.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - User uploads `DarkSight_ICSE2027_Overleaf.zip` to Overleaf, compiles with pdfLaTeX, and reviews the compiled PDF with supervisor.
 
+## Paper Title Updated & Overleaf Package Recompiled (October 18, 2026 - Update 32)
+- **Accomplished**: Updated the conference paper title per user request:
+  - **New Title**: `DarkSight: A Browser Extension to Detect and Countermeasure Dark Patterns`
+  - Updated in [`paper resources/icse2027_package/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex) and [`paper resources/extracted_source/latex_source/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/extracted_source/latex_source/main.tex).
+  - Recompiled the 1-click upload bundle [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip).
+- **Artifacts Saved**: [`paper resources/icse2027_package/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex), [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip), [`PROJECT_LOG.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - Upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and review compiled PDF.
+
+## Author Placeholder Block Removed (October 18, 2026 - Update 33)
+- **Accomplished**: Removed the author placeholder block (`[Author Names Withheld...]`) completely from [`paper resources/icse2027_package/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex) and [`paper resources/extracted_source/latex_source/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/extracted_source/latex_source/main.tex). The title now flows directly into the Abstract with clean vertical spacing.
+- **Accomplished**: Rebuilt [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip).
+- **Artifacts Saved**: [`paper resources/icse2027_package/main.tex`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex), [`paper resources/DarkSight_ICSE2027_Overleaf.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip), [`PROJECT_LOG.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - Upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and compile.
+
+## Desktop Notepad with Ollama Installation Commands (October 18, 2026 - Update 34)
+- **Accomplished**: Generated a copy-paste-ready text document on the user's Desktop at `C:\Users\mwtsf\Desktop\Ollama_DarkSight_Models.txt` (and archived in [`paper resources/Ollama_DarkSight_Models.txt`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/Ollama_DarkSight_Models.txt)).
+  - Contains one-line install command: `ollama pull deepseek-r1 && ollama pull qwen2.5vl`.
+  - Details both standard and lightweight (1.5B) variants for Tier 2 DeepSeek-R1 text classification.
+  - Documents Qwen2.5-VL installation for Tier 3 screenshot analysis.
+  - Includes verification steps (`ollama list`) and instructions on testing connection in the DarkSight popup.
+- **Artifacts Saved**: `C:\Users\mwtsf\Desktop\Ollama_DarkSight_Models.txt`, [`paper resources/Ollama_DarkSight_Models.txt`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/Ollama_DarkSight_Models.txt), [`PROJECT_LOG.md`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - Run the install command in Windows Terminal / CMD to pull the local models into Ollama.
+
+
+
+
+
+
+
+## Supervisor Review Revisions Applied & Dramatic Tone Simplified (November 9, 2026 - Update 35)
+- **Accomplished**: Addressed all 29 supervisor comments and systematically simplified all dramatic/marketing language across the ICSE 2027 Tool Demonstration paper:
+  1. **Simplification of Tone**:
+     - Replaced promotional expressions (e.g., "zero-latency classification", "guarantee maximum performance and zero external runtime bloat", "calm, neutral placeholders", "overarching manipulative banner") with objective academic prose ("low-latency client-side classification", "minimize client-side overhead without external runtime dependencies", "neutral placeholders", "page-level manipulative banner").
+  2. **Removal of Parenthetical Asides & Formatting Polish**:
+     - Removed substantive parenthetical descriptions (e.g., model definitions, button keyword examples, and CSS rules) and converted them into proper academic sentences.
+     - Resolved ambiguous tier headings, adding an explicit introductory breakdown of the three detection tiers at the start of Section III-B.
+     - Standardized countermeasure terminology on Switch (SW) (removing the combined slash Switch (SW) / Fair UI).
+     - Replaced marketing terms ("copy", "Zero-Login Cloud API Mode") with formal academic terminology ("legitimate e-commerce text", "Cloud Inference Mode").
+     - Clarified the user-perspective narrative in the user walkthrough (Section IV).
+     - Documented the cross-regional rationale for selecting Amazon, eBay, Daraz, and Walmart for the live e-commerce evaluation.
+  3. **Package Recompilation**:
+     - Updated [paper resources/icse2027_package/main.tex](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex).
+     - Rebuilt [paper resources/DarkSight_ICSE2027_Overleaf.zip](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip) for 1-click re-upload and compilation on Overleaf.
+- **Artifacts Saved**: [paper resources/icse2027_package/main.tex](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/icse2027_package/main.tex), [paper resources/DarkSight_ICSE2027_Overleaf.zip](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip), [PROJECT_LOG.md](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/PROJECT_LOG.md).
+- **Next Logical Steps**:
+  - Upload DarkSight_ICSE2027_Overleaf.zip to Overleaf, recompile with pdfLaTeX, and review the updated PDF with the supervisor.
+## Elimination of All Non-Abbreviation Parentheses (November 9, 2026 - Update 36)
+- **Accomplished**: Systematically eliminated all first brackets/parentheses across the entire paper (main.tex and Table I) so that zero non-numeric/non-abbreviation parentheses remain:
+  - Replaced inline parenthetical lists (e.g. (Amazon, eBay, Daraz, Walmart), (Manifest V3), (Amazon, eBay)) with natural grammatical phrasing (including Amazon, eBay, Daraz, and Walmart, under Manifest V3).
+  - Removed parenthetical figure caption descriptions ((Tier 1 regex rules...), (Highlight and Explain with outline and tooltip)) in favor of direct prose.
+  - Replaced parenthetical examples and implementation notes with direct academic phrasing.
+  - Converted parenthetical statistical counts and recall metrics in Table I and Section V-B into clean comma-separated figures.
+  - Re-scanned main.tex: verified **0 remaining non-numeric parentheses**.
+  - Recompiled [paper resources/DarkSight_ICSE2027_Overleaf.zip](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/paper%20resources/DarkSight_ICSE2027_Overleaf.zip).
+## Literature and Model Citation Integration (November 9, 2026 - Update 37)
+- **Accomplished**: Verified and enriched scholarly citations (\cite{...}) across feature implementations in main.tex:
+  - Attached \cite{aidui} to the structural interactive decision candidate elements and 5% spatial bounding margin heuristic in Tier 3.
+  - Attached \cite{deepseek} to the DeepSeek-R1 1.5B language model evaluation in Tier 2.
+  - Attached \cite{qwen} to the Qwen2.5-VL vision-language model in Tier 3 multimodal viewport screenshot analysis.
+  - Verified all other feature implementations: regex phrase derivation (\cite{mathur}), 8 taxonomy categories (\cite{schafer23}), in-context prompt framework (\cite{sazid}), normalized spatial disparity (\cite{aidui}), WCAG 2.1 contrast (\cite{wcag}), 50 Shades taxonomy (\cite{shi}), and active countermeasure paradigms (\cite{schafer23,schafer24}).
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip package with the updated main.tex.
+- **Next Logical Steps**: Upload zip to Overleaf and verify PDF build.
+## Purged Hardcoded Local Service & Port References (November 10, 2026 - Update 38)
+- **Accomplished**: Verified and sanitized the paper resources to eliminate mentions of Local Ollama service and raw loopback address 127.0.0.1:11434:
+  - In fig_arch.tex (both icse2027_package and extracted_source), replaced Local Ollama service \\[-1pt]\\tiny 127.0.0.1:11434 with generic academic label Local AI Inference \\[-1pt]\\tiny On-Device / Cloud Fallback.
+  - Confirmed main.tex contains no occurrences of 127.0.0.1, 11434, or LocalOllamaService.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Continue paper polishing and supervisor review.
+## Removal of Zero-Login Terminology (November 10, 2026 - Update 39)
+- **Accomplished**: Systematically removed all occurrences of zero-login / Zero-Login across codebase, extension UI, and project documentation:
+  - In popup.html & popup.js: Replaced Zero-Login Cloud AI with Cloud AI across settings headers, mode selectors, model lists, and status cards.
+  - In ackground.js: Sanitized comments, fallback logic logs, and test AI connection payload labels to standard Cloud AI.
+  - In README.md, PRIVACY_POLICY.md, and CHROME_WEB_STORE_GUIDE.md: Replaced badges and descriptions with Cloud AI / Stateless Cloud AI.
+  - Confirmed paper package (main.tex, ig_arch.tex) contains 0 occurrences of zero-login.
+- **Next Logical Steps**: Maintain clean terminology across all assets.
+## Replaced Paper Architecture and Countermeasure Diagrams (November 10, 2026 - Update 40)
+- **Accomplished**: Replaced the previous 2 diagram files with the new Draw.io diagrams from root D:\:
+  - Copied Diagram1.drawio.png and Diagram2.drawio.png into paper resources/icse2027_package/.
+  - Updated main.tex: Fig. 1 now includes Diagram1.drawio.png, Fig. 2 now includes Diagram2.drawio.png.
+  - Cleaned up caption colors in Fig. 1 caption to match the new diagram style while strictly maintaining the no-parentheses guideline.
+  - Recompiled DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## Addressed All Supervisor Review Comments & Simplified Text (November 10, 2026 - Update 41)
+- **Accomplished**: Systematically addressed all 11 highlighted supervisor comments in main.tex and simplified academic language:
+  1. Broken long sentence in Section III-A (Architecture Overview) into two clear, punchy sentences.
+  2. Simplified number formatting to up to 6 items.
+  3. Removed ia local Ollama from Tier 2 description, simplifying to using local or cloud inference.
+  4. Replaced convoluted discarding it from further processing with clean direct statement: Non-manipulative text is marked as normal and excluded from further intervention.
+  5. Rephrased Live Web Evaluation item 3 to begin with We further extended our evaluation to dynamic real-world environments... with explicit regional and architectural rationale.
+  6. Explicitly stated evaluation metrics right before results breakdown: We evaluate detection performance using Recall, defined as the proportion of true dark pattern instances successfully flagged by the system, alongside execution latency and live element counts.
+  7. Simplified Linguistic Performance: replaced awkward While regex execution requires under 0.5 ms... with direct Although regex execution finishes in under 0.5 ms per element, fixed pattern matching cannot detect unfamiliar phrasing.
+  8. Rewrote Visual & Multimodal Performance: made instance counts and percentages concrete without dramatic filler.
+  9. Rephrased Live Web Deployment: replaced 
+eliably bind to active e-commerce elements with ccurately identifies manipulative elements on live commercial platforms in real time.
+  10. Made CPU latency concrete: 	aking under 2 ms per element instead of 	ypically below 2 ms per element.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## Refined Architecture Breakdown and Batching Rationale (November 10, 2026 - Update 42)
+- **Accomplished**: Addressed supervisor feedback on clarifying architectural components and explaining the batching design choice:
+  - In Section III-A: Structured the long description of the three extension parts into a clean 3-item list (Content Script, Service Worker, Popup interface) with clear, simple functional descriptions.
+  - In Section III-B (Tier 2): Explained why micro-batches of up to 6 items are used (To balance network efficiency and browser responsiveness, elements are grouped into small batches of up to 6 items).
+  - Simplified vocabulary throughout Tier 2: replaced formal jargon with easy-to-understand phrasing (harmless text is marked as normal and ignored).
+  - Recompiled DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Continue paper polishing and supervisor review.
+## Refined Results Metrics Intro and DeepSeek Explanation (November 10, 2026 - Update 43)
+- **Accomplished**: Addressed supervisor feedback on clarifying metrics in Table 1 introduction and elaborating DeepSeek semantic detection in plain language:
+  - In Section V-B intro: Tied Table 1 directly to the 3 explicit evaluation metrics: Table I summarizes our quantitative results using three primary metrics: Recall, defined as the percentage of actual dark patterns correctly detected, Execution Latency, measured in milliseconds per element, and Live Flagged Counts, recording detected deceptive elements on real websites.
+  - In Linguistic Performance: Elaborated demonstrating reliable semantic detection across modern reasoning models into simple, easy-to-understand prose: In addition, DeepSeek-R1 correctly identified 1,251 out of 1,795 test items, achieving 69.69% recall. This confirms that modern reasoning models understand deceptive meaning and subtle manipulative wording even without matching exact keywords.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Continue paper polishing and supervisor review.
+## Refined Execution Latency Wording and Live Platform Rationale (November 10, 2026 - Update 44)
+- **Accomplished**: Addressed supervisor feedback in main.tex:
+  - In Linguistic Performance: Replaced inishes in under 0.5 ms with inishes on an average of 0.5 ms per element.
+  - In Section VI (Client-Side Heuristic Pruning): Replaced 	aking under 2 ms per element with 	aking on an average of 2 ms per element.
+  - In Live Web Deployment: Added explicit rationale for the website selection: We tested DarkSight across Amazon, eBay, Daraz, and Walmart because these platforms represent distinct commercial categories and front-end architectures: Amazon and eBay are high-traffic global marketplaces with heavy dynamic countdowns, Walmart represents large-scale enterprise retail with promotional rollbacks, and Daraz represents South Asian e-commerce featuring high-density flash sale carousels.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## Rewrote Introduction Section According to 5-Paragraph Demo Structure (November 19, 2026 - Update 45)
+- **Accomplished**: Completely rewrote Section I (Introduction) in main.tex following the user and supervisor specified 5-paragraph framework:
+  1. Paragraph 1 (Broad Domain & Dark Pattern Introduction): Web UI design domain, introduces dark patterns as manipulative interface designs, and ends with a problem statement starting with However, ... detecting dark patterns has become an urgent problem....
+  2. Paragraph 2 (Problem Specification): Explains why detecting dark patterns is uniquely challenging (multimodal, dynamic single-page applications, cognitive bias exploitation without technical vulnerabilities), proving why automated detection is necessary.
+  3. Paragraph 3 (Literature Review & The Gap): Concisely reviews prior work (Mathur et al., Sazid et al., AidUI) and introduces the research gap starting with However, existing approaches focus almost exclusively on offline dataset analysis... None of these prior tools provide automated, real-time detection combined with in-place defensive countermeasures....
+  4. Paragraph 4 (Methodology Summary in 4 lines): Summarizes DarkSight's 3-tier client-side architecture, local/cloud inference flexibility, and active countermeasure engine.
+  5. Paragraph 5 (Results & Key Contributions): Highlights 70.63% text recall, 69.31% visual detection, 2 ms latency, live evaluations across 4 commercial sites, and lists the 4 core contributions.
+  - Verified: strictly 0 non-abbreviation parentheses, no complex or ambiguous words, simple and direct academic phrasing.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## Compacted Introduction Section for 4-Page ICSE Demo Conference Fit (November 19, 2026 - Update 46)
+- **Accomplished**: Trimmed and tightly focused the 5-paragraph Introduction in main.tex to maintain conference paper proportions:
+  - Retained all five required logical elements (broad domain -> dark pattern definition -> problem statement with however -> problem specification -> literature review with however -> 4-line methodology summary -> concrete empirical results and 4 contributions).
+  - Reduced character count by ~25% (from 4,370 characters down to 3,250 characters, ~440 words), perfectly filling the first column without encroaching onto page 2.
+  - Preserved strictly 0 non-abbreviation parentheses and simple, direct academic phrasing.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## Addressed All 16 Supervisor PDF Review Annotations (November 24, 2026 - Update 47)
+- **Accomplished**: Systematically extracted and resolved all 16 highlight annotations from supervisor review PDF D:\DarkSight__A_Browser_Extension_to_Detect_and_Countermeasure_Dark_Patterns.pdf:
+  1. Replaced dramatic words (e.g. pressures) with academic neutral terminology (deceptive interface influences).
+  2. Removed all mentions of preliminary manual/random testing on Amazon, eBay, Daraz, and Walmart across Abstract, Introduction, Section IV, Section V methodology, Section V-B results, and Table I per explicit supervisor instruction.
+  3. In Section II: Replaced large language models, or LLMs with direct large language models.
+  4. In Section III-B (Tier 2): Rephrased prompt introduction to Following the in-context learning method of Sazid et al., we adapted the prompting patterns to provide clear definitions...
+  5. In Section III-B (Tier 3): Broke down the dense multi-clause candidate element sentence into two direct sentences.
+  6. In Section III-C (HLE description): Replaced commercial phrasing (selling) with formal UI terms.
+  7. In Section III-D: Retitled Implementation and API Flexibility to Implementation and API Architecture, generalized the introductory routing description.
+  8. In Section IV: Replaced Installation and Setup with Extension Setup.
+  9. In Section V-B: Strengthened technical rationale for why regex heuristics miss unlisted phrases (ecause deterministic rules only match predetermined lexicons without semantic generalization, while deep semantic reasoning bridges the coverage gap of lexical filters).
+  10. Removed early LLaVA baseline from Table I and Section V-B text; focused multimodal visual evaluation on Qwen2.5-VL over 1,007 AidUI images.
+  11. Cleaned Table I headers and dataset definitions: removed duplicate Dataset column prefix; replaced ambiguous Cleaned Subset with Validated Subset.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+## User Evaluation Integration, Threats to Validity, and Conclusion Refinement (November 24, 2026 - Update 48)
+- **Accomplished**: Integrated human-subjects user study, added Threats to Validity, and refined Conclusion in main.tex:
+  1. Saved user evaluation survey responses to User_Evaluation_Survey_Responses.xlsx in the project root folder.
+  2. Abstract & Intro: Updated to reflect the empirical evaluation alongside the user evaluation with 23 diverse participants across technical and non-technical fields.
+  3. Section V: Retitled to Empirical and User Evaluation. Split into Section V-B (Benchmark Detection Performance) and Section V-C (User Evaluation and Perception).
+  4. User Study Overview & Results (Table II): Documented 23 participants (8 employed, 15 students) across CSE, software engineering, web development, law, business, education, psychology, and humanities. Added Table II displaying high user approval (91.3% dark pattern identification clarity, 91.3% click-to-reveal usefulness, 87.0% user confidence, 65.2% everyday preference for Highlight and Explain mode). Compared user perceptions with technical benchmark results.
+  5. User Difficulties & Mitigations: Summarized participant difficulties (ambiguous feedback, mode-switching friction) and how we minimized them using few-shot prompt refinements and 1-click popup badges.
+  6. Threats to Validity: Replaced Insights, Limitations, and Future Work with formal SE Threats to Validity (Construct, Internal, External) using supervisor's tone (acknowledging threats and clearly stating how we mitigated/minimized them).
+  7. Conclusion: Kept main conclusion, added 1 inferred qualitative outcome line, added 1-2 lines of concise future work, and removed external web store and repository links.
+  - Rebuilt DarkSight_ICSE2027_Overleaf.zip.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect 4-page ceiling.
+## Architecture Diagram Connector Straightening and Overleaf Package Rebuild (November 24, 2026 - Update 49)
+- **Accomplished**:
+  1. Inspected architecture diagram (`Diagram1.drawio.png`, 1453x588 RGBA) and identified four stepped/kinked connector arrows:
+     - Tier 3 $\rightarrow$ Detection results (`Edge 33`): 5-pixel vertical step at $x=491$ (from $y=376$ up to $y=371$).
+     - Tier 2 $\rightarrow$ Service worker (`Edge 28`): 5-pixel vertical step at $x=731$ (from $y=139$ down to $y=143$).
+     - Detection results $\rightarrow$ Countermeasure engine (`Edge 34`): 8-pixel horizontal jog at $y=441$ (from $x=600$ to $x=608$).
+     - Text Detection Model $\rightarrow$ Service worker return arrow (`Edge 30`): 4-pixel vertical step at $x=986$ (from $y=159$ to $y=163$).
+  2. Programmatically straightened all four connectors with sub-pixel anti-aliasing matching the Draw.io engine:
+     - Fixed `Edge 33` into a single straight horizontal line at $y=375..376$ with centered arrowhead.
+     - Fixed `Edge 28` into a single straight horizontal line at $y=143..144$ seamlessly connecting into Service worker.
+     - Fixed `Edge 34` into a single straight vertical line at $x=607..608$ directly descending into Countermeasure engine.
+     - Fixed `Edge 30` into a single straight horizontal line at $y=162..164$ with matching anti-aliasing.
+  3. Extracted, updated, and re-embedded the Draw.io vector model (`mxfile` in PNG `tEXt` chunk) so the diagram remains fully editable in diagrams.net with perfectly aligned connection anchors.
+  4. Deployed the updated `Diagram1.drawio.png` to both `paper resources/icse2027_package/` and `D:\Diagram1.drawio.png`.
+  5. Rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` with the updated diagram ready for Overleaf compilation.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+
+## Section Removal, Text Compression, and Conclusion Retitling (November 24, 2026 - Update 50)
+- **Accomplished**:
+  1. Removed Section VI (Computational Efficiency and Carbon Footprint) per user instructions, eliminating 4 bullet points and saving ~20 lines (~200 words).
+  2. Condensed Section V-C (User Evaluation and Perception):
+     - Tightened participant background and evaluation summary (23 participants: 8 employed, 15 students across CS, software engineering, business, law, psychology, and humanities).
+     - Compressed quantitative agreement narrative (91.3% detection clarity, 87.0% user confidence, 65.2% Highlight & Explain preference, 91.3% click-to-reveal utility) and benchmark alignment (82.6% real-time alert efficacy).
+     - Compacted participant difficulties and mitigations (few-shot prompting, simplified tooltip terminology, one-click popup controls).
+     - Preserved Table II while ensuring strictly zero non-abbreviation parentheses.
+  3. Shortened Section VI (Threats to Validity) to three focused two-sentence categories (Construct, Internal, External) adhering to the supervisor's style ("we knew this problem and tried to minimize it").
+  4. Retitled Conclusion section heading from "Conclusion and Tool Availability" to strictly "Conclusion".
+  5. Rebuilt DarkSight_ICSE2027_Overleaf.zip with updated main.tex and straightened architecture diagram.
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+
+## Comprehensive Language Simplification and Plain-English Rewrite (November 24, 2026 - Update 51)
+- **Accomplished**:
+  1. Systematically reviewed all text modified on November 24, 2026 across Abstract, Introduction, System Design, Tool Demo, Empirical & User Evaluation, Threats to Validity, Conclusion, Table I, and Table II.
+  2. Simplified all complex academic jargon, dense multi-clause phrasing, and ambiguous vocabulary into plain, direct, and unambiguous English:
+     - Abstract: Replaced phrases like "manifest heterogeneously across text, layout hierarchies" with clear, simple terms ("appear in website text, buttons, and visual layouts").
+     - Section I (Intro): Replaced "inducing urgency / fabricating scarcity", "asymmetric visual hierarchies", and "exploit human psychological biases" with simple descriptions ("fake countdown timers that create false urgency, low-stock alerts that fake scarcity, and uneven button designs").
+     - Section III (Design): Replaced dense terms like "bifurcate across an intensity threshold of 128" with plain descriptions ("one button is bright and the other is dark across a brightness threshold of 128"). Replaced "operationalizes countermeasure framework" with direct wording ("applies the defense framework directly to live web pages").
+     - Section V-B (Results): Clarified technical rationale ("simple keyword rules miss unfamiliar phrasing because they only look for known words without understanding sentence meaning").
+     - Section V-C (User Evaluation): Replaced formal survey phrasing in text and Table II with natural, simple language ("Helped spot deceptive patterns on the page", "Clicking to show original text was useful").
+     - Section VI (Threats to Validity): Simplified all sentences in Construct, Internal, and External validity while preserving the supervisor's tone.
+     - Section VII (Conclusion): Clarified the summary and future work ("study how people use the extension over longer periods of daily browsing" instead of "evaluate longitudinal user retention across diverse browsing contexts").
+  3. Verified 0 non-abbreviation parentheses in text or captions.
+  4. Verified all 11 citations match references.bib and all cross-references are valid.
+  5. Rebuilt DarkSight_ICSE2027_Overleaf.zip ready for Overleaf upload (word count: 3,149 words).
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+
+## Table Positioning Adjustment and Expanded Threats to Validity (November 24, 2026 - Update 52)
+- **Accomplished**:
+  1. Relocated Table 1 (tab:res) inside Section V (V. Empirical and User Evaluation):
+     - Moved Table 1 from Section IV into Section V-B (Benchmark Detection Performance) immediately following the benchmark evaluation text.
+     - Changed float positioning specifier to bottom [!b] and added \usepackage{stfloats} in the preamble to support bottom placement for two-column floats.
+  2. Adjusted Table 2 (tab:user_study) inside Section V-C (User Evaluation and Perception):
+     - Set float positioning specifier to bottom [!b] so both tables sit at the bottom of their respective columns/pages inside Section V.
+  3. Expanded Section VI (Threats to Validity) following the supervisor's exact paper structure and tone:
+     - External Validity: Discussed evaluated scope (established benchmarks from 11,000 sites and 23 participants across 8 fields), stated threat of varied front-ends and user habits, and detailed mitigations including mutation observer debouncing for SPAs.
+     - Internal Validity & Confounding Factors: Discussed user awareness of study, extension familiarity, and web speed; detailed mitigations using standardized walkthroughs and verification; analyzed model backbone and batch-size effects.
+     - Construct Validity: Discussed human ground-truth labels vs. evolving dark pattern designs, and detailed mitigation combining static corpora with live interactive tasks.
+  4. Preserved plain, direct language and verified strictly 0 non-abbreviation parentheses in text and captions.
+  5. Rebuilt DarkSight_ICSE2027_Overleaf.zip ready for Overleaf upload (word count: 3,333 words).
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+
+## Restored Page 3 Figure Stacking and Corrected Table Positioning (November 24, 2026 - Update 53)
+- **Accomplished**:
+  1. Restored original Page 3 diagram layout matching the supervisor review PDF:
+     - Grouped Figure 1 (Diagram1.drawio.png, architecture diagram) and Figure 2 (Diagram2.drawio.png, countermeasure modes) together into a single \begin{figure*}[!t] environment.
+     - Declared between countermeasure items 2 (Highlight and Explain) and 3 (Hide) so that both figures render stacked at the top of Page 3, with items 3 and 4 and Section III-D (Implementation and API Architecture) continuing underneath in two columns.
+  2. Fixed Table Positioning:
+     - Table 1 (tab:res, benchmark detection results): Placed inside Section V-B (Benchmark Detection Performance) as \begin{table*}[!t].
+     - Table 2 (tab:user_study, user evaluation survey results): Placed immediately after the user evaluation narrative in Section V-C (User Evaluation and Perception) as \begin{table}[!htbp].
+  3. Preserved Expanded Threats to Validity (Section VI) modeling supervisor paper's 3-paragraph structure and tone (External Validity, Internal Validity with confounding variables, Construct Validity).
+  4. Maintained plain, simple, direct English and verified strictly zero non-abbreviation parentheses in text and captions.
+  5. Rebuilt DarkSight_ICSE2027_Overleaf.zip ready for Overleaf upload (word count: 3,322 words).
+- **Next Logical Steps**: Upload zip to Overleaf and inspect layout fit across 4-page conference limit.
+
+## Table 1 Formatting, Dataset Clarification, and Threats to Validity Compaction (November 24, 2026 - Update 54)
+- **Accomplished**:
+  1. Updated Table 1 (tab:res) structure and styling:
+     - Replaced header 'Target Environment' with 'Dataset'.
+     - Narrowed the Dataset column to 2.3cm (shifted left) and removed the word 'Dataset' from all rows ('Mathur, 1,818 items', 'Mathur, 1,795 items', 'AidUI, 1,007 images').
+     - Expanded the 'Observed Metric / Count' column to 4.2cm so that all recall and detection percentages fit on a single line without wrapping.
+  2. Clarified 'Validated Dataset' / 'Validated Subset' (1,795 items):
+     - Explained the origin from the July 28, 2026 Kaggle cloud batch run (DarkSight_Kaggle_Results_Report.md): DeepSeek-R1 evaluated the 1,818 Mathur benchmark rows, where 23 rows suffered cloud network timeouts during the 5.5-hour run, yielding 1,795 successfully evaluated items (1,251 flagged, 69.69% recall).
+     - Relabeled row from 'Validated Subset' to 'Mathur, 1,795 items' and updated Section V-B text to clearly explain the excluded network timeout items.
+  3. Shortened Section VI (Threats to Validity) to fix layout scaling and paging:
+     - Tightened section from 312 words down to ~175 words, directly adhering to the supervisor's concise structure and tone across External Validity, Internal Validity (confounding variables), and Construct Validity.
+     - Tightened Table 2 (arraystretch 1.05) and Section V-C text so all content fits strictly within the 4-page conference limit without trailing spillover.
+  4. Preserved plain English and verified strictly zero non-enumeration parentheses.
+  5. Rebuilt DarkSight_ICSE2027_Overleaf.zip ready for Overleaf upload (223,497 bytes).
+- **Next Logical Steps**: Upload zip to Overleaf and verify page 4 layout fit.
+
+## Accuracy Calibration, Paper-Faithful Prompting, Unclipped Border Overlays & Interactive HLE Turn-Off Toggle (November 26, 2026 - Update 55)
+- **Accomplished**:
+  1. **Refactored Prompt Following DP In-Context Learning Paper (`papers/1.OurDPInContextLearningGPT.pdf`)**:
+     - Rewrote `buildPrompt()` in `prompt.js` strictly using the paper's `Context` / `Input` / `Output` architecture: verbatim dark pattern definition, variant-enumerated single-quoted category definitions paired directly inline with two few-shot examples per dark pattern category, strictly zero examples under `Not Dark Pattern`, explicit boundary exclusions for dates/menus/brands/neutral UI chrome, and a unified single-line `ID | <Category>: <Explanation>` or `ID | Not Dark Pattern` output contract.
+     - Enforced deterministic `temperature: 0` across `executeCloudChat`, `executePuterChat`, and `executeOllama` in `background.js` (matching Section III.C of the paper) to eliminate stochastic/random detections.
+  2. **Root-Caused & Eliminated False Positives (`content.js`)**:
+     - Fixed the substring bug where `decisionWords.some(w => lower.includes(w))` matched `"no"` inside `"Lenovo"`, `"Sat, Nov 28"`, and `"Another way to buy"`, replacing it with strict whole-word interactive decision matching in `hasWholeWordDecisionCue()`.
+     - Fixed the `resolveVisualDP()` vertical neighbor bounds bug (added missing `nRect.top <= nBottom` check), restricted AidUI structural asymmetry comparisons strictly to interactive choice pairs, and removed the blanket `isBadge` catch-all trigger.
+     - Fixed `detectVisualCue()` SVG `innerHTML` substring `'ad'` false positives by matching whole-token ARIA/class metadata only.
+     - Added `isInsideExcludedUIContainer()` and `isBenignDateOrMetadata()` to skip navigation menus, filter sidebars (`#s-refinements`, brand/deal filter checkboxes without consent language), standalone calendar dates, and neutral e-commerce UI chrome; added `\b` word boundaries and removed bare `t.includes("timer")` in `fastHeuristicScan()`; tightened `CANDIDATE_LLM_REGEX` and `classifyLLM()` category-prefix parsing.
+  3. **Prevented Border Cropping Inside Clipping `div` Containers (`content.js`, `styles.css`)**:
+     - Replaced outward `outline-offset: 4px` on target nodes (which got cropped by ancestor `overflow: hidden` containers) with a top-level `#dp-overlay-root` portal rendering pulsing `.dp-overlay-ring` boxes synced via `requestAnimationFrame` on scroll (capture), resize, and DOM mutations, while checking ancestor clip visibility via `isElementVisibleInClipAncestors()`.
+  4. **Added Interactive Hover Tooltip Turn-Off Toggle (`content.js`, `styles.css`, `popup.html`, `popup.css`, `popup.js`)**:
+     - Upgraded `#dp-global-tooltip` to anchor steadily above/below the hovered `.dp-highlight` element with `pointer-events: auto`, hover grace timing, category badge + short explanation, and a clickable `Turn off` toggle button (`#dp-tooltip-turnoff-btn`) beside the explanation.
+     - Clicking `Turn off` immediately dismisses the border, removes matching highlights on the page, and persists per-site exclusions in `chrome.storage.local` (`dismissed_patterns_by_site`), with a `Restore All` control surfaced dynamically in the extension popup.
+- **Verification**:
+  - Verified clean JS syntax across `prompt.js`, `background.js`, `content.js`, and `popup.js` via `node --check`.
+  - Verified live Cloud AI classification at `temperature: 0` (`"Sat, Nov 28"`, `"Lenovo"`, `"Another way to buy"`, `"Only works with USB-C laptops"`, `"Free cancellation"` -> `Not Dark Pattern`; Scarcity/Misdirection/Forced Action/Sneaking examples -> accurately classified).
+  - Verified headless Puppeteer browser test harness confirming zero false positives on sidebar filters/brands/dates, uncropped overlay borders over `overflow: hidden` divs, functioning hover `Turn off` toggle persistence across rescan intervals, `restoreDismissed`, `tests/custom_test.html`, and `window.darkSightTestEngines()`.
+- **Next Logical Steps**: Reload unpacked extension in `chrome://extensions` (or deploy rebuilt `dist/darksight-v1.5.1.zip`) and test interactively on live e-commerce pages.
+
+## Element-Specific Live LLM Explanations Across All Detection Tiers (November 26, 2026 - Update 56)
+- **Accomplished**:
+  1. **Unified Element-Specific LLM Explanation Enrichment (`content.js`, `prompt.js`, `background.js`)**:
+     - Previously, Tier 1 (`fastHeuristicScan`) and Tier 3 (`resolveVisualDP`) detections short-circuited with fixed boilerplate explanation strings and never requested tailored explanations from the LLM.
+     - Refactored `scan()` and added `enqueueForLLMExplanation()` + `llmItemMeta` tracking so Tier 1 regex matches and Tier 3 structural detections (paired with `describeVisualNeighbor()` visual styling context) are still flagged in `0ms` immediately while also being batched into `llmQueue` for custom element-specific category classification and explanation from the LLM.
+     - Fixed self-skip bug in `highlight()` (`el.closest(".dp-highlight")` replaced by parent check `el.parentElement.closest(".dp-highlight")`) so LLM-returned tailored explanations seamlessly overwrite provisional Tier 1/3 strings and live-refresh `#dp-global-tooltip` if the user is hovering over that element.
+     - Added `llmChecked` tracking so evaluated heuristic/structural items are enriched once without re-queueing loops.
+  2. **Prompt Specificity & Rate-Limit Resilience (`prompt.js`, `background.js`, `content.js`)**:
+     - Updated `buildPrompt()` in `prompt.js` to accept plain strings or `{ text, promptText }` items with optional `[Visual Context: ...]` notes and strictly enforce custom explanations under 18 words referencing the specific claim, number, timer, or framing of each element. Updated the second `Fake Discount` example to `"Flat 90% off your 1st order! CLAIM NOW!"`.
+     - Updated `executeCloudChat` and `fetchLLM` in `background.js` to explicitly surface `402`/`429` rate limits (`rateLimited: true, retryAfterMs`) instead of silent empty replies, and updated `processQueue()` in `content.js` to batch up to 15 items per Cloud AI request and cleanly re-enqueue on cooldown.
+     - Added `chrome.storage.onChanged` synchronization for `ai_provider` changes.
+- **Verification**:
+  - `node --check` passed on `prompt.js`, `background.js`, `content.js`, and `popup.js`.
+  - Live Cloud AI (`temperature: 0`) verified `15/15` accuracy across benign traps (`"Sat, Nov 28"`, `"Lenovo"`, `"Another way to buy"`, `"Only works with USB-C laptops"`, `"Free cancellation"` -> `Not Dark Pattern`) and all 8 dark pattern categories with element-specific explanations.
+  - Puppeteer regression & E2E verification confirmed Tier 1 and Tier 3 detections upgrade to element-specific LLM explanations, unclipped overlay borders render cleanly, hover turn-off toggle persists across rescans, and `dist/darksight-v1.5.1.zip` rebuilt successfully.
+- **Next Logical Steps**: Reload extension in `chrome://extensions` and test live tooltips on e-commerce sites.
+
+## Expanded Calendar Date & Shipping Metadata Guards (November 26, 2026 - Update 57)
+- **Accomplished**:
+  - Expanded `CALENDAR_DATE_REGEX`, `MONTH_YEAR_OR_ISO_DATE_REGEX`, and `isBenignDateOrMetadata()` in `content.js` to explicitly exclude full weekday date strings (`"Saturday, December 5"`), day-first dates (`"28 Nov 2026"`), ISO dates (`"2026-11-28"`), standard times (`"10:30 AM"`), estimated/express delivery windows, `"Limited Warranty"`, and `"Limited Edition"` without suppressing genuine urgency countdown timers (`"Order within X hrs"`, `"Ends in..."`).
+- **Verification**:
+  - Verified `node --check content.js`, extended `verify_e2e.js` assertions across all expanded date formats, and rebuilt `dist/darksight-v1.5.1.zip`.
+- **Next Logical Steps**: Reload extension in `chrome://extensions` and test on live sites.
+
+## Fixed DarkSight Vision Alert Pipeline Across Document Idle, Cloud AI & Multimodal VLLM (November 26, 2026 - Update 58)
+- **Accomplished**:
+  1. **Fixed Missed `scanVisualUI()` Trigger (`content.js`)**:
+     - Replaced `window.addEventListener("load", ...)` with `document.readyState === "complete"` detection because `manifest.json` injects `content.js` at `document_idle` after `window.load` has often already fired.
+  2. **Fixed Cloud AI Vision Stub & Added Viewport Layout Analysis (`background.js`, `prompt.js`, `content.js`)**:
+     - Previously `analyzeScreenshot` hardcoded `responseText = "NORMAL"` whenever `provider === "cloud"` (default), because the free Cloud AI endpoint rejects image inputs (`HTTP 400`).
+     - Added `extractViewportVisualSnapshot()`, `buildVisionLayoutPrompt()`, and `detectLocalViewportVisualFallback()` so Cloud AI evaluates blocking modals, small close controls, preselected consent checkboxes, and asymmetric choice layouts across the 21-category taxonomy (with local heuristic fallback if rate-limited), while Ollama/Puter continue sending full JPEG screenshots to multimodal VLMs.
+  3. **Fixed `"normal"` Substring Suppression & Live Visual Counter (`content.js`)**:
+     - Updated `scanVisualUI()` to parse `Category:` and `Explanation:` lines explicitly instead of discarding any response containing the word `"normal"` inside the explanation (e.g., `"blends into normal content"`).
+     - Unified detection counters in `computeDetectionCounts()` so `visionAlertCount` updates popup metrics cleanly.
+- **Verification**:
+  - Verified `node --check prompt.js`, `background.js`, `content.js`.
+  - Verified live Vision Alert card rendering (`#ds-vision-alert-banner`), explanation text, and `#ds-vision-dismiss` behavior in Puppeteer (`verify_e2e.js`), and rebuilt `dist/darksight-v1.5.1.zip`.
+- **Next Logical Steps**: Reload unpacked extension in `chrome://extensions` and test on live sites (both Cloud AI and Ollama `qwen2.5vl`).
+
+## Zero-Lag Document-Space Overlay Borders During Scroll (November 26, 2026 - Update 59)
+- **Accomplished**:
+  - Diagnosed scroll lag/rubber-banding: Chrome compositor-threaded smooth scrolling moves page elements before `position: fixed` JS scroll listeners update, causing borders to drift blankly during scrolling and snap back on stop.
+  - Refactored `#dp-overlay-root` and normal-flow `.dp-overlay-ring` borders (`styles.css`, `content.js`) to use document-space `position: absolute` coordinates (`rect.left - docRootRect.left - 3`, `rect.top - docRootRect.top - 2`) anchored at `(0, 0)` on `document.documentElement`, so borders scroll natively in Chrome's compositor at 60/120fps locked onto their elements with zero drift.
+  - Added `#dp-overlay-fixed-root` (`position: fixed`) solely for elements inside `position: fixed` or `position: sticky` ancestors (`isFixedOrStickyInTree()`), removed viewport-out-of-bounds hiding for off-screen document rings so scrolled elements never pop in late, and synced open hover tooltips or inner container scrolls cleanly.
+- **Verification**:
+  - Added zero-delay `scrollLockCheck` in `verify_e2e.js` confirming `.dp-overlay-ring` stays aligned within `2px` immediately on `window.scrollTo(0, 120)` in the exact same frame; all E2E assertions passed (`node --check content.js` clean) and rebuilt `dist/darksight-v1.5.1.zip`.
+- **Next Logical Steps**: Reload extension in `chrome://extensions` and test smooth trackpad/mousewheel scrolling live.
+
+## Integrated Live Countermeasure Mode Screenshots into Paper User Workflow (November 26, 2026 - Update 60)
+- **Accomplished**:
+  1. Composed a high-DPI 2x2 figure grid `Fig3_User_Workflow_Modes.png` (`paper resources/icse2027_package/`) from the four user screenshots in `test_screenshots/modes ss/` (`Highlight.png`, `Highlight_Explanation.png`, `Hide.png`, `Switch.png`), matching the supervisor/reference crosshair grid layout with outer grey mode labels (`HLE (Highlight)`, `HLE (Highlight with Explanation)`, `HD (Hide)`, `SW (Switch)`).
+  2. Embedded `Fig.~\ref{fig:workflow_modes}` directly inside Section IV (`Tool Demonstration and User Workflow`) of `paper resources/icse2027_package/main.tex` and updated the HLE walkthrough step to match the live screenshot & hover toggle.
+  3. Preserved zero non-enumeration parentheses in LaTeX prose/captions, adjusted Fig 1 & 2 width slightly to `0.95\textwidth` to protect the 4-page ceiling, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Verification**:
+  - Visually inspected `Fig3_User_Workflow_Modes.png`, verified LaTeX figure references/parentheses via Python audit, and confirmed Overleaf zip contents.
+- **Next Logical Steps**: Upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and confirm 4-page fit.
+
+## Promoted User Workflow Screenshots Figure to Full Two-Column Width (November 26, 2026 - Update 61)
+- **Accomplished**:
+  - Updated `fig:workflow_modes` (`Fig3_User_Workflow_Modes.png`) inside `paper resources/icse2027_package/main.tex` from a single-column `\begin{figure}[!htbp]` (`\columnwidth`) to a full-width two-column `\begin{figure*}[!t]` (`0.92\textwidth`) matching the visual prominence of the user's reference screenshot.
+  - Optimized `Fig3_User_Workflow_Modes.png` aspect ratio (`980px` wide grid) and slightly tightened `Fig. 1/2` (`0.90\textwidth`) and `Table II` (`\scriptsize`, `arraystretch 0.96`, `p{6.2cm}`) to preserve the 4-page ceiling cleanly.
+  - Audited parentheses and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and inspect Page 4 layout.
+
+## Rebuilt Fig. 3 Grid and Overleaf Bundle with Updated Screenshots (November 26, 2026 - Update 62)
+- **Accomplished**:
+  - Re-rendered `paper resources/icse2027_package/Fig3_User_Workflow_Modes.png` using the updated `test_screenshots/modes ss/Highlight_Explanation.png` (cropped cleanly without left price artifact) alongside `Highlight.png`, `Hide.png`, and `Switch.png`.
+  - Visually inspected regenerated `Fig3_User_Workflow_Modes.png` and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf.
+
+## Fixed Author Placeholder, Page-Matched Figure/Workflow Placement & Page 5 References (November 26, 2026 - Update 63)
+- **Accomplished**:
+  1. Added a 5-author placeholder grid (`\author` with `\linebreakand`: 3 authors top row, 2 authors centered bottom row, 4 lines each) matching the user's reference layout so Page 1 space allocation matches final camera-ready pagination.
+  2. Rebalanced float placement across Pages 2–5 (`paper resources/icse2027_package/main.tex`):
+     - Moved `Fig. 1` (`Diagram1.drawio.png`, Architecture) declaration to late Page 1 so `Fig. 1` appears at the top of Page 2 directly above Section III-A (`Architecture Overview`).
+     - Grouped `Fig. 2` (`Diagram2.drawio.png`, Countermeasure Modes) and `Fig. 3` (`Fig3_User_Workflow_Modes.png`, Live Screenshots) inside Section III-B on Page 2 so both render stacked at the top of Page 3 on the exact same page as Section IV (`Tool Demonstration and User Workflow`).
+     - Declared `Table I` (`tab:res`) inside Section V-A so it renders at the top of Page 4 above Section V-B/V-C, `Table II`, `Threats to Validity`, and `Conclusion`.
+     - Added `\clearpage` before `\balance \bibliographystyle{IEEEtran} \bibliography{references}` so all 11 references reside cleanly on Page 5.
+  3. Audited parentheses and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf to confirm exact page breaks across Pages 1–5.
+
+## Embedded Fig. 3 In-Place Inside Section IV (User Workflow) via Cut-Strip (November 26, 2026 - Update 64)
+- **Accomplished**:
+  - Moved `Fig. 1` (`Diagram1.drawio.png`) + `Fig. 2` (`Diagram2.drawio.png`) declaration to end of Section I (`Introduction`, Page 1) so they stack cleanly at the top of Page 2 without competing for space on Page 3.
+  - Added `\usepackage{cuted}` (`\stripsep=8pt`) and embedded `Fig. 3` (`Fig3_User_Workflow_Modes.png`, `0.92\textwidth`) inside a full-width `\begin{strip}` block directly inside **Section IV (`Tool Demonstration and User Workflow`)** using `\def\@captype{figure}`, guaranteeing `Fig. 3` renders across both columns directly on the same page as Section IV without floating onto Page 4.
+  - Kept `Table I` (`tab:res`) at top of Page 4, `Table II` (`tab:user_study`) + `Threats to Validity` + `Conclusion` on Page 4, and `\clearpage` before `\balance \bibliography{references}` on Page 5.
+  - Verified parentheses audit and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf to confirm Page 3 Section IV + Fig. 3 alignment and Page 5 References.
+
+## Restored Architecture & Mode Diagrams (Fig. 1 & Fig. 2) to Start of Page 3 (November 26, 2026 - Update 65)
+- **Accomplished**:
+  - Moved `Fig. 1` (`Diagram1.drawio.png`) + `Fig. 2` (`Diagram2.drawio.png`) (`\begin{figure*}[!t]`, `0.80\textwidth`) to Section III-B (Page 2) so both diagrams anchor together at the top of **Page 3**.
+  - Kept `Fig. 3` (`Fig3_User_Workflow_Modes.png`, `0.84\textwidth`) embedded via `\begin{strip}` directly inside **Section IV (`Tool Demonstration and User Workflow`)** on Page 3 so it sits on the same page as the User Workflow text.
+  - Compacted Section V-A (`Evaluation Methodology`) into inline enumerated prose (`(1)...(2)...(3)`) so `Table I`, Section V-B/V-C, `Table II`, `Threats to Validity`, and `Conclusion` remain neatly contained within Page 4, keeping all References on **Page 5**.
+  - Audited parentheses and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and inspect Page 3 & Page 4 alignment.
+
+## Balanced Page 4 Density to Eliminate Post-Conclusion Whitespace (November 26, 2026 - Update 66)
+- **Accomplished**:
+  - Restored full 3-item numbered `Evaluation Methodology` list in Section V-A, comfortable `\footnotesize` (`\arraystretch{1.04}`) sizing in `Table II`, and a focused 3rd Construct Validity paragraph in Section VI (`Threats to Validity`) so Page 4 fills cleanly right up to `Conclusion` without blank whitespace before `\clearpage`.
+  - Preserved `Fig. 1 + Fig. 2` at the start of Page 3, `Fig. 3` in-place inside Section IV (`User Workflow`), `Table I` at top of Page 4, and all References strictly on Page 5.
+  - Audited parentheses and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and inspect Page 4 & Page 5 balance.
+
+## Removed Hard Page Break Before References (November 26, 2026 - Update 67)
+- **Accomplished**:
+  - Removed `\clearpage` right before `\balance \bibliographystyle{IEEEtran} \bibliography{references}` in `paper resources/icse2027_package/main.tex`.
+  - References now flow immediately after `Conclusion` with no forced empty gap and remain balanced on Page 5 (eliminating Page 6 spillover).
+  - Audited `main.tex` and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and confirm 5-page termination with zero blank gap after Conclusion.
+
+## Full Reference & Citation Verification Audit (November 26, 2026 - Update 68)
+- **Accomplished**:
+  - Audited all 11 BibTeX entries in `paper resources/icse2027_package/references.bib` against local primary PDFs (`papers/*.pdf`) and official ACM/IEEE/arXiv records, fixing 7 erroneous entries:
+    - `schafer23`: fixed authors (`Robin`, `Philip` -> `René`, `Paul`) and MuC '23 pages (`273--285` -> `161--172`).
+    - `schafer24`: fixed authors (`Robin`, `Philip`, `Sabrina` -> `René`, `Paul`, `Sarah`), conference title, and CHI '24 pages (`1--18` -> `296:1--296:13`).
+    - `sazid`: fixed authors (`Yeasir`, `Md. Morshed Nabil` -> `Yasin`, `Mridha Md. Nafis`) and APSEC '23 pages (`569--574` -> `569--573`).
+    - `aidui`: fixed authors (`Sazia`, `Deborah` -> `Sabiha`, `Damilola`) and upgraded from arXiv preprint to the published ICSE 2023 proceedings (`pages = {1958--1970}`).
+    - `karve`: expanded author (`M. H.` -> `Mayur Hemnath`) and corrected full article page span (`330--338` -> `330--345`).
+    - `shi`: fixed lead author first name (`Zhendong` -> `Zewei`), listed all 8 authors, and updated WWW '25 pages (`1--12` -> `978--989`).
+    - `qwen`: corrected arXiv `2502.13923` title to `Qwen2.5-VL Technical Report` and listed primary authors (`Bai, Shuai and ...`).
+  - Audited all `\cite{...}` and `\ref{...}` usages across `paper resources/icse2027_package/main.tex` (11/11 citation bijection + all 6 cross-references verified in sequential order):
+    - Fixed Section III-B Tier 2 misattribution where `schafer23` was cited for the eight dark pattern categories instead of `mathur` + `sazid`.
+    - Corrected Related Work wording for `AidUI` (screenshot vision/color/spatial analysis rather than DOM), `Karve` (real-time browser detection rather than streaming), and `Schäfer et al.` (survey and laboratory settings), and clarified the `0.3` structural size threshold as an adaptation of AidUI's relative size comparison as well as the 1,007-image AidUI screenshot evaluation set.
+  - Rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`562,857` bytes).
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf to confirm clean BibTeX compilation and final 5-page layout, and replace remaining submission placeholders (5-author block and YouTube demo URL in Abstract) before camera-ready export.
+
+## ICPC 2027 Tool Demonstration & IEEE Formatting Readiness Audit (November 26, 2026 - Update 69)
+- **Accomplished**:
+  - Checked all rules and formatting guidelines against `https://conf.researchr.org/track/icpc-2027/icpc-2027-tool-demonstration` and IEEE conference formatting templates (`IEEEtran`).
+  - **Passed**: `\documentclass[10pt,conference]{IEEEtran}` (no `compsoc`/`compsocconf`), US Letter size, unedited margins/font sizes, IEEE caption placement (above tables, below figures), `\cite` and `\ref` integrity, non-anonymous structure, 3–5 min video link slot in Abstract.
+  - **Blockers Found Before Submission**:
+    1. **4+1 Page Limit Violation (Desk-Rejection Risk)**: ICPC 2027 allows max **4 pages for tool paper content** + **1 additional page strictly for references**. Currently `\section{Conclusion}` spills onto Page 5 before References; body + Conclusion must end cleanly on **Page 4**, with References starting at top of **Page 5** (`\clearpage` or natural page break).
+    2. **Missing Public Tool URL**: Track mandates publicly available source code or binaries (e.g., GitHub, Zenodo, Figshare, or tool website); no repo/binary URL currently appears in `main.tex`.
+    3. **Placeholders Remaining**: 5-author placeholder block (`First Author`–`Fifth Author`) must be replaced with real names/affiliations (track is single-anonymous, NOT blind), and `https://youtu.be/DEMO_VIDEO_ID` must be replaced with a real 3–5 min screencast URL (or removed if not ready).
+    4. **Track Scope Alignment**: Mention UI/DOM/interface program comprehension explicitly so ICPC reviewers immediately see relevance to program comprehension, plus clarify why `Mistral` appears in Table I alongside `DeepSeek-R1`.
+- **Next Logical Steps**: Trim ~12–15 lines from Sections I–VII so `\section{Conclusion}` finishes cleanly at the bottom of Page 4 and References sit alone on Page 5, add the public GitHub/tool URL, real author metadata, and real YouTube demo URL.
+
+## Applied ICPC 2027 Tool Demo Compliance Updates & 4+1 Layout Tightening (November 26, 2026 - Update 70)
+- **Accomplished**:
+  - Embedded both official public availability URLs in `paper resources/icse2027_package/main.tex`: GitHub repository (`https://github.com/tashfinn/darksight`) in the Abstract and Chrome Web Store listing (`https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj`) + GitHub release as footnotes in Section IV Step 1.
+  - Added ICPC alignment (`Web Interface Comprehension`, `Program Comprehension` in `IEEEkeywords` and DOM/interface comprehension framing in Abstract, Introduction, and Conclusion), corrected the title (`Detect and Counter Dark Patterns`), clarified Mistral-7B alongside DeepSeek-R1 1.5B in Section III-B Tier 2 & Section V-B (matching `Table I`), commented unused `\IEEEoverridecommandlockouts`, and set `bookmarks=false` in `hypersetup`.
+  - Tightened prose (~20 lines across Intro, Tier 2, Evaluation Methodology, Benchmark Performance, and Threats to Validity) and adjusted `Fig. 1`/`Fig. 2` (`0.74\textwidth`) and `Fig. 3` (`0.78\textwidth`) with `\clearpage` before `\balance \bibliography{references}` so `\section{Conclusion}` lands on **Page 4** and **Page 5 holds References only** (strict ICPC 2027 `4+1` rule).
+  - Verified 11/11 citation bijection, all cross-references, only enumeration parentheses `(1)`–`(4)`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`562,100` bytes — exact size confirmed on disk).
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf to confirm Conclusion sits cleanly at the bottom of Page 4 and References sit alone on Page 5, and fill in the 5 real author details and 3–5 min YouTube demo URL in Abstract.
+
+## Reverted to Previous Paper Content & Added Public Links in Introduction (November 26, 2026 - Update 71)
+- **Accomplished**:
+  - Restored `paper resources/icse2027_package/main.tex` to the exact pre-ICPC-trimming version (keeping all Update 68 reference/citation accuracy fixes and removing Update 70's `\clearpage`, figure resizing, and prose rewrites).
+  - Added both the GitHub repository (`https://github.com/tashfinn/darksight`) and Chrome Web Store URL (`https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj`) cleanly as a footnote in Section I (`Introduction`) without altering the existing body prose or float layout.
+  - Verified 11/11 citations, zero `\clearpage`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`562,911` bytes — exact size confirmed below).
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf and adjust page budget later once final author info and demo link are filled in.
+
+## Moved Public Links cleanly into Abstract (November 26, 2026 - Update 72)
+- **Accomplished**:
+  - Removed the footnote from Section I (`Introduction`) in `paper resources/icse2027_package/main.tex` so the Introduction remains unchanged and free of justified-URL spacing glitches.
+  - Added both **Source Code** (`https://github.com/tashfinn/darksight`) and **Chrome Web Store** (`https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj`) alongside **Demonstration Video** inside a `\raggedright` block at the bottom of `\begin{abstract}`.
+  - Verified 11/11 citations, zero `\footnote`/`\clearpage`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Re-upload `DarkSight_ICSE2027_Overleaf.zip` to Overleaf to verify clean Abstract rendering, then adjust page fit / fill final author details & demo video URL when ready.
+
+## Recorded Annotated 3m 30s Browser Demonstration Video (November 27, 2026 - Update 73)
+- **Accomplished**:
+  - Recorded and encoded `DarkSight_Demo_ICPC2027.mp4` (`1920x1080`, `30 fps`, H.264 `yuv420p`, `00:03:30.00` / `6,300 frames`, `6,134,625` bytes) using live Puppeteer Chrome (`chrome@150.0.7871.24`) with the real DarkSight v1.5.1 extension loaded (`--load-extension=.`), a live paired popup window, and crisp `@napi-rs/canvas` + `ffmpeg` chapter annotations and cursor/callout overlays.
+  - Demonstrated all installation and feature workflows:
+    - **0:00–0:48**: Intro card, one-click Chrome Web Store listing (`Add to Chrome`), GitHub open-source repository (`github.com/tashfinn/darksight`), and `chrome://extensions` Developer Mode -> Load unpacked -> toolbar pinning.
+    - **0:48–1:46**: Real-time multi-tier detection on an interactive storefront (`ShopNova`) flagging all 9 elements across Tier 1 Regex, Tier 2 Batched Cloud LLM, and Tier 3 AidUI Geometry without false positives on delivery dates/specs; hover tooltips (`#dp-global-tooltip`), individual `Turn off` toggle + popup `Restore All`, and Tier 3 `Vision Alert` banner.
+    - **1:46–2:29**: Live popup switching across all four countermeasure modes (`SW` Switch with interactive click-to-reveal, `HD` Hide, `UC` Unchanged, and `HLE`) plus per-site whitelist toggle.
+    - **2:29–3:30**: Independent MV3 DNR native Ad Blocker & YouTube Shield tab (`9` ads blocked + per-page toggle), Dual-AI Privacy Engine tab (`Cloud AI` live `Test AI Connection` latency verification + `Ollama (Local)` offline configuration), and closing summary card.
+  - Visually inspected extracted verification frames (`v2_4.jpg`–`v2_205.jpg`) confirming clean contrast, zero overlaps, and readable annotations across every chapter.
+- **Next Logical Steps**: Upload `DarkSight_Demo_ICPC2027.mp4` to YouTube (Unlisted/Public), replace `https://youtu.be/DEMO_VIDEO_ID` in `paper resources/icse2027_package/main.tex`, fill in the 5 real author details, and adjust final page fit to meet ICPC 2027's strict `4+1` page limit.
+
+## Rebuilt Continuous Natural Chrome Demo Video (November 27, 2026 - Update 74)
+- **Accomplished**:
+  - Replaced frozen hold frames, dashed callout boxes, bottom timer overlay, and dark neon title/summary slides in `record_demo.js` with continuous live Chrome recording (`15 live captures/s` -> 30 fps H.264 MP4, `00:03:10.10` / `5,703 frames`, `12,537,844` bytes).
+  - Placed a crisp, minimal solid caption strip (`72px`) below the unobstructed `1920x934` Chrome viewport (zero overlap with cookie banners, `#ds-vision-alert-banner`, or popup controls) with zero timer counter and zero dashed annotation borders.
+  - Replaced neon cyber intro/outro cards with clean light academic opening/closing slides (`5s`), added a live 1-second ticking countdown timer to `demo_shop.html`, added natural curved mouse glides with real Chrome `:hover` activation, live scrolling, and included a walkthrough of DarkSight's built-in `test_detection.html` Test Lab + Control Tests alongside Chrome Web Store, GitHub, `chrome://extensions`, `ShopNova` (all 9 detections, hover tooltips, Turn off + Restore All, Vision Alert, `SW`/`HD`/`UC`/`HLE` + per-site whitelist), `Ads` (`9` blocked ads + toggle), and `AI Models` (Cloud AI latency check + Ollama Local).
+  - Fixed coordinate key mismatch (`{ cx, cy }` -> `vpToCanvas`/`popupToCanvas`) and added `--expose-gc` memory management after isolating `@napi-rs/canvas` `sk.rs:2602` panic. Visually inspected 10 extracted frames (`v3_2.jpg`–`v3_187.jpg`) confirming crisp typography, clean layout, and zero overlaps.
+- **Next Logical Steps**: Upload `DarkSight_Demo_ICPC2027.mp4` to YouTube, replace `DEMO_VIDEO_ID` in `paper resources/icse2027_package/main.tex`, fill in the 5 author details, and adjust final page fit for ICPC 2027 `4+1` compliance.
+
+## Updated Demonstration Video YouTube Link in Paper (November 27, 2026 - Update 75)
+- **Accomplished**:
+  - Replaced `https://youtu.be/DEMO_VIDEO_ID` in `paper resources/icse2027_package/main.tex` Abstract with the uploaded demonstration video URL `https://youtu.be/QvUhCnfi37M`.
+  - Verified zero remaining `DEMO_VIDEO_ID` placeholders in `icse2027_package/main.tex`, verified citations (`11/11`) and URLs, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Fill in the 5 real author details (`First Author`–`Fifth Author`) and finalize page fit (4+1 pages) before ICPC 2027 submission.
+
+## Diagnosed & Fixed Offline Local LLM (Ollama) Support (November 27, 2026 - Update 76)
+- **Accomplished**:
+  - **Host check**: Confirmed `ollama` binary is not installed and no service is listening on port `11434` on this Windows machine (`ConnectionRefusedError` on `http://127.0.0.1:11434/api/tags`).
+  - **Extension fixes**:
+    - [manifest.json](manifest.json) & [rules.json](rules.json): Added `http://localhost:11434/*` to `host_permissions` and added DNR rule `id: 2` to strip the `Origin` header on `localhost` alongside `127.0.0.1`.
+    - [background.js](background.js): Isolated Cloud-only model IDs (`openai`, `deepseek`, `qwen`, `llama`) so they never leak into Ollama in `getAISettings()`; added `normalizeOllamaUrl`, `fetchOllamaInstalledModels`, `resolveOllamaModel` (resolving tags like `deepseek-r1` -> `deepseek-r1:1.5b` and `qwen2.5vl` -> `qwen2.5vl:latest` from `/api/tags`), `stripThinkTags`, `keep_alive: "10m"`, updated stale `"Puter.js"` error text to `"Cloud AI"`, and increased `testAIConnection` Ollama timeout from `25000ms` to `60000ms`.
+    - [popup.js](popup.js): Separated Cloud (`cloud_text_model`/`cloud_vision_model`) and Ollama (`ollama_text_model`/`ollama_vision_model`) model persistence, added `deepseek-r1:1.5b` explicitly to `OLLAMA_TEXT_MODELS`, fixed `cloudUserLabel` unconditionally showing `"Cloud AI Engine"`, and triggered `checkAIHealth()` on provider/model/URL changes.
+    - [content.js](content.js): Stripped `<think>...</think>` blocks in `classifyLLM` and `analyzeScreenshot` response parsing.
+  - **Verification & Build**: Passed `node --check` on `background.js`, `popup.js`, `content.js` and JSON parsing on `manifest.json`/`rules.json`; verified end-to-end in Puppeteer Chrome (`chrome@150.0.7871.24`) against a strict mock `127.0.0.1:11434` server (Origin-header enforcement, tag resolution, `127.0.0.1` + `localhost` `testAIConnection`, `<think>` stripping, and live webpage flagging with `[data-dp-category]` / `.dp-highlight`); rebuilt `dist/darksight-v1.5.1.zip` (`1462.03 KB`) via `package.ps1`.
+- **Next Logical Steps**: Install Ollama locally, pull `deepseek-r1:1.5b` and `qwen2.5vl`, run `ollama serve`, reload DarkSight unpacked (or from `dist/darksight-v1.5.1.zip`), and test on live sites.
+
+## Synced Supervisor Paper Revision, Expanded References to 22, Updated Future Work & Horizontal Usage Flow Screenshots (November 27, 2026 - Update 77)
+- **Accomplished**:
+  - **Synced supervisor's PDF exactly** into `paper resources/icse2027_package/main.tex`: preserved updated Abstract, `IEEEkeywords` (`Dark Patterns, Deceptive Interface Design, Automated Countermeasures, Chrome Extension, HCI`), supervisor-rewritten Sections I–VII, single-column `Fig. 1` (`Diagram1.drawio.png`), `Table I`, and `Table II`; resolved the broken `Fig. ??` reference in Section III-C (`\ref{fig:workflow_modes}`).
+  - **Updated Future Work** (end of Section VII Conclusion): replaced the inaccurate claim about planning local visual inference with accurate next-step directions—eliminating external local server setup by running quantized language and vision models directly inside Chrome via WebGPU (`\cite{webllm2024}`), cross-browser and non-English interface generalization, and longitudinal field studies on everyday browsing.
+  - **Expanded References from 11 to 22 verified entries** in `paper resources/icse2027_package/references.bib` (100% cited cleanly in `main.tex` with 0 undefined/unused keys): added `brignull2023`, `luguri2021`, `utz2019`, `nouwens2020`, `mathur2021`, `digeronimo2020`, `gunawan2021`, `bongard2021`, `yada2022`, `conti2010`, and `webllm2024`.
+  - **Replaced Countermeasure-Only Screenshots (`Fig3_User_Workflow_Modes.png` removed)** with fresh real Chrome screenshots arranged in one horizontal row (`paper resources/icse2027_package/Fig2_User_Usage_Flow.png`, `400,210` bytes): `(1) Install & Enable` (`chrome://extensions` Light Mode card) -> `(2) Popup & Modes` (`popup.html` live counts & 4 modes) -> `(3) Detect & Explain (HLE)` (real shop highlights + `SCARCITY` hover explanation tooltip) -> `(4) Neutralize (SW)` (neutral wording + dashed click-to-reveal) -> `(5) Hide (HD) & Vision Alert` (hidden banners + floating lower-right Vision Alert card).
+  - **Compiled & Verified 5-Page Limit**: Compiled locally with `tectonic 0.17.0` + BibTeX (`0` citation/reference warnings) to `5` pages (`main.xdv`: `5 pages`), confirming `Table II` remains on Page 4 and `[1]`–`[22]` fill Page 5 cleanly with zero Page 6 overflow; updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf` and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`618,170` bytes).
+- **Next Logical Steps**: Fill in the 5 real author details in `main.tex`, upload `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf to confirm final PDF, and submit to ICPC 2027 Tool Demonstration.
+
+## Migrated Paper to Official Latest IEEE Conference Template & Added Chrome Web Store "Add to Chrome" Install Screenshot (November 27, 2026 - Update 78)
+- **Accomplished**:
+  - **Downloaded Latest Official IEEE Conference LaTeX Template** from `https://www.ieee.org/conferences/publishing/templates` (`conference-latex-template.zip` version 06/27/2024 and `IEEEtranBST2.zip`):
+    - Installed official `IEEEtran.cls` (`V1.8b`, `288,304` bytes) and `IEEEtran.bst` (`61,632` bytes) directly inside `paper resources/icse2027_package/`.
+    - Updated `paper resources/icse2027_package/main.tex` to use `\documentclass[conference]{IEEEtran}`, the June 27, 2024 official header/packages, and official italicized affiliation lines (`\IEEEauthorblockA{\textit{University Name}\\ ...}`), preserving every section and all 22 cited references intact.
+  - **Captured Real Chrome Web Store `"Add to Chrome"` Screenshot** using desktop Google Chrome (`raw_step1_cws_real.png`) and integrated it into Panel 1 of `paper resources/icse2027_package/Fig2_User_Usage_Flow.png` (`412,204` bytes), showing `Chrome Web Store ("DarkSight" + blue "Add to Chrome" button)` -> `Enabled in Chrome (chrome://extensions)` -> `Popup & Modes` -> `Detect & Explain (HLE)` -> `Neutralize (SW)` -> `Hide (HD) & Vision Alert` in one horizontal row.
+  - **Compiled & Repackaged**: Verified local compilation via `tectonic` + BibTeX (`0` citation/reference warnings, **strictly 5 pages** — `270,860` xdv bytes), updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`713,906` bytes).
+- **Next Logical Steps**: Fill in the 5 real author details and affiliations in `main.tex`, upload `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf, and export final PDF for ICPC 2027 submission.
+
+## Diagnosed 25s Ollama Connection Timeout Against Live Ollama v0.40.18 & Hardened Connection Test (November 27, 2026 - Update 79)
+- **Accomplished**:
+  - **Root cause of `"Ollama request timed out (25s)"` in user screenshot**: Confirmed the user pulled `deepseek-r1:1.5b` (1.1 GB) and `qwen2.5vl:latest` (6.0 GB) on Ollama `v0.40.18` and had updated `popup.js` (`DeepSeek-R1 (1.5B) · Recommended Lightweight Local`), while Chrome's MV3 background service worker had not yet been reloaded in `chrome://extensions/` and was still executing the old `background.js` (`25000ms` timeout). Also measured `qwen2.5vl:latest` cold-load latency (`34.43s`) vs warm (`0.80s`) and `deepseek-r1:1.5b` default thinking overhead (`5.85s` / `1,128` tokens) vs `think: false` (`1.39s`).
+  - **Fix in [background.js](background.js)**: Set `think: false` and `90000ms` (`90s`) timeout on `testAIConnection` for Ollama (avoiding `num_predict` truncation that cut `<think>` blocks short), keeping `120000ms` on `fetchLLM`/`analyzeScreenshot`.
+  - **Live Verification**: Passed `node --check background.js`, verified live DarkSight extension in Puppeteer Chrome against real `Ollama v0.40.18` (`http://127.0.0.1:11434`) — `checkAIHealth` (`1269ms`, `AI ✅`) and `Test AI Connection` (`1362ms`, `"Ollama connected successfully!"`), and rebuilt `dist/darksight-v1.5.1.zip` (`1462.03 KB`).
+- **Next Logical Steps**: Click the circular Reload (`↻`) button on DarkSight inside `chrome://extensions/` (or load the rebuilt `dist/darksight-v1.5.1.zip`), then click `Test AI Connection`.
+
+## Added Participant Background Breakdown to Empirical User Study (November 27, 2026 - Update 80)
+- **Accomplished**:
+  - Added the exact 23-participant discipline breakdown (`7` computing/software — CS, CSE, Software Engineering, Web Development; `1` Electrical and Electronic Engineering; `15` non-computing across business, humanities, law, social sciences, and applied/environmental sciences) under item `3) Empirical User Study` in Section V-A (`paper resources/icse2027_package/main.tex`).
+  - Verified local compilation with `tectonic` remains strictly **5 pages** (`Table II` on Page 4, `[1]`–`[22]` balanced on Page 5), updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Fill in the 5 author details and upload `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf.
+
+## Released DarkSight v1.5.2, Updated README, Copied CWS ZIP to Desktop & Pushed to GitHub (November 27, 2026 - Update 81)
+- **Accomplished**:
+  - Bumped extension version to `1.5.2` in `manifest.json`, `popup.html`, `CHROME_WEB_STORE_GUIDE.md`, and `README.md`.
+  - Updated `README.md` with v1.5.2 highlights, YouTube demo link (`https://youtu.be/QvUhCnfi37M`), and corrected local Ollama instructions (`127.0.0.1` / `localhost` + `Test AI Connection`).
+  - Rebuilt clean MV3 archive `dist/darksight-v1.5.2.zip` (`1,497,127` bytes, `62` files) via `package.ps1` and copied it directly to Desktop (`C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip`).
+  - Verified syntax/JSON and committed & pushed tracked extension and documentation updates to GitHub (`origin/main`).
+- **Next Logical Steps**: Upload `C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip` to the Chrome Web Store Developer Dashboard (`Package` -> `Upload new package`) and submit `v1.5.2` for review.

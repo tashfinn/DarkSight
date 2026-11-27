@@ -1,14 +1,15 @@
 <div align="center">
 
-# 🛡️ DarkSight v1.5.1
+# 🛡️ DarkSight v1.5.2
 ### Real-Time Dark Pattern Detector, Manipulative UI Countermeasure Shield & High-Performance Ad Blocker
 
 [![Install from Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install_DarkSight-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.5.1-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v1.5.2-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube-FF0000?logo=youtube&logoColor=white)](https://youtu.be/QvUhCnfi37M)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3_Certified-blue)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![uBlock Origin Lite DNR Engine](https://img.shields.io/badge/Ad_Blocker-uBlock_Origin_Lite_Rules-red)](https://github.com/gorhill/uBlock)
-[![Zero-Login Cloud AI](https://img.shields.io/badge/Cloud_AI-Zero--Login_Auto-orange)](https://puter.com)
+[![Cloud AI](https://img.shields.io/badge/Cloud_AI-Auto_Inference-orange)](https://puter.com)
 [![Local Ollama Support](https://img.shields.io/badge/Local_AI-Ollama_Inference-black?logo=ollama&logoColor=white)](https://ollama.com)
 [![DeepSeek-R1](https://img.shields.io/badge/Text_AI-DeepSeek--R1-blue)](https://ollama.com/library/deepseek-r1)
 [![Qwen2.5-VL](https://img.shields.io/badge/Vision_AI-Qwen2.5--VL-purple)](https://ollama.com/library/qwen2.5vl)
@@ -17,9 +18,17 @@
 
 **DarkSight** is a dual-engine browser defense extension that detects and neutralizes deceptive design patterns (dark patterns), shields users from behavioral manipulation, and blocks intrusive advertisements, tracking scripts, and YouTube video ads in real time.
 
-[Add to Chrome](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj) • [Installation](#-installation) • [How to Use](#-how-to-use-darksight) • [Countermeasures](#-three-defensive-countermeasures) • [AI Setup](#-ai-engine-configuration) • [Architecture](#-multi-tier-hybrid-detection-architecture)
+[Add to Chrome](https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj) • [Demo Video](https://youtu.be/QvUhCnfi37M) • [Installation](#-installation) • [How to Use](#-how-to-use-darksight) • [Countermeasures](#-three-defensive-countermeasures) • [AI Setup](#-ai-engine-configuration) • [Architecture](#-multi-tier-hybrid-detection-architecture)
 
 </div>
+
+---
+
+## ✨ What's New in v1.5.2
+
+- **Improved Local Ollama Reliability:** Fixed model tag resolution via `/api/tags` (e.g., mapping `deepseek-r1` automatically to `deepseek-r1:1.5b`), stripped `<think>...</think>` reasoning blocks from local outputs, isolated Cloud AI vs. Ollama model configurations, and increased cold-load connection tolerances.
+- **Full `localhost` & `127.0.0.1` Support:** Added `http://localhost:11434/*` permissions and automatic `declarativeNetRequest` `Origin` header handling alongside `127.0.0.1` to prevent CORS rejections.
+- **Live Diagnostic Sync:** Header status indicator and popup labels automatically refresh when toggling between Cloud AI and Ollama (Local).
 
 ---
 
@@ -54,7 +63,7 @@ Click the **DarkSight shield icon** in your browser toolbar to open the control 
 
 ```
 ┌───────────────────────────────────────────────┐
-│ 🛡️ DarkSight  v1.5.1         [AI: Online 🟢]   │
+│ 🛡️ DarkSight  v1.5.2         [AI: Online 🟢]   │
 ├───────────────────────────────────────────────┤
 │ [ 🛡️ Countermeasures ]    [ 🚫 Ad Blocker ]    │
 ├───────────────────────────────────────────────┤
@@ -118,7 +127,7 @@ Want to test how DarkSight detects patterns on any live webpage?
 
 DarkSight supports three flexible AI inference options via the **AI Models** tab in the popup:
 
-### Option 1: Zero-Login Cloud AI *(Default — Recommended)*
+### Option 1: Cloud AI *(Default — Recommended)*
 - **Setup Required:** None!
 - Powered by high-speed serverless inference.
 - Works 100% automatically for all users installing the extension with zero registration, zero accounts, and zero API keys.
@@ -145,8 +154,8 @@ If you prefer running AI entirely on your own hardware without transmitting text
    ```
 4. In DarkSight popup -> **AI Models** tab:
    - Select **Ollama (Local)**.
-   - Enter your Ollama URL (default: `http://127.0.0.1:11434`).
-   - Click **Test Connection** to confirm connectivity.
+   - Enter your Ollama URL (`http://127.0.0.1:11434` or `http://localhost:11434`).
+   - Click **Test AI Connection** to confirm connectivity (cold model loads may take ~20–35 seconds the first time).
 
 ---
 
@@ -216,7 +225,7 @@ Install DarkSight directly from the official Google Chrome Web Store with automa
 ---
 
 ### Option 3: From Release ZIP
-1. Download the latest [`darksight-v1.5.1.zip`](https://github.com/tashfinn/DarkSight/releases).
+1. Download the latest [`darksight-v1.5.2.zip`](https://github.com/tashfinn/DarkSight/releases).
 2. Extract the archive into a local folder.
 3. In `chrome://extensions/`, click **Load unpacked** and select the extracted folder.
 
@@ -259,7 +268,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File package.ps1
 ```
 The output file is created at:
 ```text
-dist/darksight-v1.5.1.zip
+dist/darksight-v1.5.2.zip
 ```
 
 ---
@@ -268,7 +277,7 @@ dist/darksight-v1.5.1.zip
 
 - **Zero Tracking:** DarkSight does not track, collect, record, or sell your browsing history, searches, or keystrokes.
 - **Local Sandbox Execution:** DOM scanning, contrast analysis, and cosmetic ad blocking occur entirely within your local browser sandbox.
-- **Transparent AI:** You choose where inference takes place: anonymous zero-login cloud or 100% offline local hardware via Ollama.
+- **Transparent AI:** You choose where inference takes place: anonymous cloud inference or 100% offline local hardware via Ollama.
 - Review our complete [Privacy Policy](PRIVACY_POLICY.md).
 
 ---

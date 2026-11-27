@@ -17,7 +17,7 @@ Your privacy is our highest priority. This Privacy Policy outlines our data hand
 - **Privacy-First Processing:** 
   - Structural analysis (AidUI) and fast heuristic pattern detection run 100% client-side in real-time.
   - When using Local AI (Ollama), all machine learning models execute entirely on your own device (`http://127.0.0.1:11434`) with zero data leaving your machine.
-  - When using Zero-Login Cloud AI, only isolated, anonymized text candidate snippets (e.g. "Ends in 05:00") are temporarily evaluated for manipulation classification. No personal data or URLs are transmitted.
+  - When using Cloud AI, only isolated, anonymized text candidate snippets (e.g. "Ends in 05:00") are temporarily evaluated for manipulation classification. No personal data or URLs are transmitted.
 
 ---
 
@@ -51,7 +51,7 @@ DarkSight requests the minimum permissions required to fulfill its single purpos
 | `tabs` | Required to monitor tab navigation states, manage page refreshes, and track active tab ad statistics. |
 | `webRequest` | Required to count blocked requests accurately for the extension popup counter. |
 | `http://127.0.0.1:11434/*` | Required for loopback network communication with the user's locally hosted Ollama server (DeepSeek-R1, Qwen2.5-VL) for 100% offline AI inference. |
-| `https://text.pollinations.ai/*` | Required to connect to the zero-login, account-free Cloud AI inference endpoint for users who do not run a local GPU server. |
+| `https://text.pollinations.ai/*` | Required to connect to the stateless, account-free Cloud AI inference endpoint for users who do not run a local GPU server. |
 
 ---
 
@@ -59,7 +59,7 @@ DarkSight requests the minimum permissions required to fulfill its single purpos
 
 DarkSight does **not** partner with advertising networks, analytics providers (e.g. Google Analytics, Mixpanel), or data brokers.
 - **Local Ollama:** Completely offline and self-contained on your machine.
-- **Zero-Login Cloud AI:** Powered by an anonymous OpenAI-compatible endpoint. Requests contain only short, detached UI phrases for classification, with no cookies, IP logging, or user identifiers attached.
+- **Cloud AI:** Powered by an anonymous OpenAI-compatible endpoint. Requests contain only short, detached UI phrases for classification, with no cookies, IP logging, or user identifiers attached.
 
 ---
 

@@ -10,7 +10,7 @@
         <img src="logo/icon128.png" class="logo" alt="Logo">
         <div class="header-titles">
             <h3>DarkSight</h3>
-            <span class="header-badge">v1.5.1</span>
+            <span class="header-badge">v1.5.2</span>
         </div>
         <div class="header-ai-status" id="header-ai-status" title="Checking AI status...">
             <span class="ai-status-indicator checking" id="header-ai-dot"></span>
@@ -103,6 +103,11 @@
                     <span class="dp-slider"></span>
                 </label>
             </div>
+
+            <div class="dismissed-bar" id="dismissed-bar" style="display: none;">
+                <span class="dismissed-text" id="dismissed-text">0 highlights turned off</span>
+                <button type="button" class="dismissed-restore-btn" id="restore-dismissed-btn">Restore All</button>
+            </div>
         </div>
 
         <!-- ==========================================
@@ -181,8 +186,8 @@
                     </svg>
                 </div>
                 <div class="settings-hero-text">
-                    <h4 id="settings-provider-title">Zero-Login Cloud AI</h4>
-                    <span id="settings-provider-sub">100% Free • Zero Setup • No Accounts Needed</span>
+                    <h4 id="settings-provider-title">Cloud AI</h4>
+                    <span id="settings-provider-sub">100% Free • Ready to Use • No Accounts Needed</span>
                 </div>
             </div>
 
@@ -191,7 +196,7 @@
             <div class="provider-switch-group">
                 <button type="button" class="provider-btn active" id="provider-btn-cloud" data-provider="cloud">
                     <span class="provider-icon">☁️</span>
-                    <span class="provider-label">Cloud AI (Zero-Login)</span>
+                    <span class="provider-label">Cloud AI</span>
                 </button>
                 <button type="button" class="provider-btn" id="provider-btn-ollama" data-provider="ollama">
                     <span class="provider-icon">💻</span>
@@ -199,15 +204,15 @@
                 </button>
             </div>
 
-            <!-- Cloud Engine Status Card (Zero Login Required) -->
+            <!-- Cloud Engine Status Card -->
             <div class="settings-section" id="section-cloud-status">
                 <div class="puter-account-card">
                     <div class="puter-card-top">
                         <span class="puter-badge active" id="cloud-status-badge">✅ AI Connected</span>
-                        <span class="puter-user" id="cloud-user-label">Zero-Login Cloud Engine</span>
+                        <span class="puter-user" id="cloud-user-label">Cloud AI Engine</span>
                     </div>
                     <div id="cloud-status-subtext" style="font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.4;">
-                        ✨ Built-in Cloud AI active out-of-the-box. No login, tokens, or signups required.
+                        ✨ Built-in Cloud AI active out-of-the-box. Stateless and ready for instant inference.
                     </div>
                 </div>
             </div>

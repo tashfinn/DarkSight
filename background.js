@@ -23,8 +23,25 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 
 /* =========================================================
 /* =========================================================
-   AI INFERENCE PROVIDERS: ZERO-LOGIN CLOUD AI & OLLAMA
+   AI INFERENCE PROVIDERS: CLOUD AI & OLLAMA
    ========================================================= */
+
+const CLOUD_ONLY_MODEL_IDS = new Set(["openai", "deepseek", "qwen", "llama"]);
+
+function normalizeOllamaUrl(rawUrl) {
+    let url = (rawUrl || "http://127.0.0.1:11434").trim().replace(/\/+$/, "");
+    if (!url) url = "http://127.0.0.1:11434";
+    if (!/^https?:\/\//i.test(url)) url = `http://${url}`;
+    return url;
+}
+
+function stripThinkTags(text) {
+    if (!text) return "";
+    return String(text)
+        .replace(/<think>[\s\S]*?<\/think>/gi, "")
+        .replace(/<think>[\s\S]*$/gi, "")
+        .trim();
+}
 
 async function getAISettings() {
     return new Promise((resolve) => {
@@ -32,21 +49,39 @@ async function getAISettings() {
             "ai_provider",
             "ai_text_model",
             "ai_vision_model",
+            "ollama_text_model",
+            "ollama_vision_model",
+            "cloud_text_model",
+            "cloud_vision_model",
             "puter_auth_token",
             "ollama_url"
         ], (res) => {
             let provider = res.ai_provider || "cloud";
-            // If legacy puter was selected without token, automatically route to zero-login cloud
+            // If legacy puter was selected without token, automatically route to cloud
             if (provider === "puter" && !res.puter_auth_token) {
                 provider = "cloud";
             }
+
+            let textModel = "openai";
+            let visionModel = "openai";
+
+            if (provider === "ollama") {
+                const candidateText = res.ollama_text_model || res.ai_text_model || "deepseek-r1";
+                const candidateVision = res.ollama_vision_model || res.ai_vision_model || "qwen2.5vl";
+                textModel = CLOUD_ONLY_MODEL_IDS.has(candidateText) ? "deepseek-r1" : candidateText;
+                visionModel = CLOUD_ONLY_MODEL_IDS.has(candidateVision) ? "qwen2.5vl" : candidateVision;
+            } else if (provider !== "cloud") {
+                textModel = res.ai_text_model || "deepseek-r1";
+                visionModel = res.ai_vision_model || "qwen2.5vl";
+            }
+
             resolve({
                 provider: provider,
                 // On anonymous cloud tier, lock to 'openai' to prevent HTTP 402 Payment Required
-                textModel: provider === "cloud" ? "openai" : (res.ai_text_model || "deepseek-r1"),
-                visionModel: provider === "cloud" ? "openai" : (res.ai_vision_model || "qwen2.5vl"),
+                textModel: textModel,
+                visionModel: visionModel,
                 puterToken: res.puter_auth_token || "",
-                ollamaUrl: (res.ollama_url || "http://127.0.0.1:11434").replace(/\/+$/, "")
+                ollamaUrl: normalizeOllamaUrl(res.ollama_url)
             });
         });
     });
@@ -64,7 +99,8 @@ async function executeCloudChat(messages, model = "openai", timeoutMs = 60000) {
             },
             body: JSON.stringify({
                 messages: messages,
-                model: "openai"
+                model: "openai",
+                temperature: 0
             }),
             signal: controller.signal
         });
@@ -73,15 +109,26 @@ async function executeCloudChat(messages, model = "openai", timeoutMs = 60000) {
     try {
         let response = await callApi();
 
-        // If rate limited (HTTP 402 / 429), pause 2 seconds and retry once
+        // Handle 402/429 cleanly so caller can pace retries instead of dropping explanations
         if (response.status === 402 || response.status === 429) {
-            await new Promise(r => setTimeout(r, 2000));
-            response = await callApi();
+            const errBody = await response.text().catch(() => "");
+            const matchSec = errBody.match(/retry\s+after\s+(\d+)s/i) || errBody.match(/every\s+(\d+)\s+seconds/i);
+            const waitSec = matchSec ? parseInt(matchSec[1], 10) : 15;
+            if (waitSec <= 3) {
+                await new Promise(r => setTimeout(r, waitSec * 1000));
+                response = await callApi();
+            } else {
+                clearTimeout(timer);
+                throw new Error(`RATE_LIMIT:${waitSec}`);
+            }
         }
 
         clearTimeout(timer);
         if (!response.ok) {
-            console.warn(`[DarkSight] Cloud AI rate limited (HTTP ${response.status}). Suppressed gracefully.`);
+            if (response.status === 402 || response.status === 429) {
+                throw new Error("RATE_LIMIT:45");
+            }
+            console.warn(`[DarkSight] Cloud AI notice (HTTP ${response.status}).`);
             return "";
         }
 
@@ -90,6 +137,9 @@ async function executeCloudChat(messages, model = "openai", timeoutMs = 60000) {
         return content;
     } catch (err) {
         clearTimeout(timer);
+        if (err.message && err.message.startsWith("RATE_LIMIT:")) {
+            throw err;
+        }
         if (err.name === "AbortError") {
             console.warn("[DarkSight] Cloud AI request timed out");
             return "";
@@ -101,7 +151,7 @@ async function executeCloudChat(messages, model = "openai", timeoutMs = 60000) {
 
 async function executePuterChat(messages, model, authToken, timeoutMs = 90000) {
     if (!authToken) {
-        // Fallback to zero-login Cloud AI if no Puter token
+        // Fallback to Cloud AI if no Puter token
         return executeCloudChat(messages, "openai", timeoutMs);
     }
     const controller = new AbortController();
@@ -121,7 +171,8 @@ async function executePuterChat(messages, model, authToken, timeoutMs = 90000) {
                 method: "complete",
                 args: {
                     messages: messages,
-                    model: model || "gpt-4o-mini"
+                    model: model || "gpt-4o-mini",
+                    temperature: 0
                 },
                 auth_token: authToken
             }),
@@ -132,7 +183,7 @@ async function executePuterChat(messages, model, authToken, timeoutMs = 90000) {
         if (!response.ok) {
             const errText = await response.text();
             if (response.status === 401 || response.status === 403) {
-                // On auth failure, automatically fallback to Zero-Login Cloud AI
+                // On auth failure, automatically fallback to Cloud AI
                 return executeCloudChat(messages, "openai", timeoutMs);
             }
             throw new Error(`Puter API Error (HTTP ${response.status}): ${errText.slice(0, 180)}`);
@@ -150,15 +201,87 @@ async function executePuterChat(messages, model, authToken, timeoutMs = 90000) {
     }
 }
 
-async function executeOllama(body, ollamaUrl, timeoutMs = 120000) {
+async function fetchOllamaInstalledModels(ollamaUrl, timeoutMs = 5000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const res = await fetch(`${ollamaUrl}/api/tags`, {
+            method: "GET",
+            signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) {
+            const errText = await res.text().catch(() => "");
+            throw new Error(`HTTP ${res.status}: ${errText.slice(0, 120)}`);
+        }
+        const data = await res.json();
+        return Array.isArray(data.models) ? data.models.map(m => m.name || m.model).filter(Boolean) : [];
+    } catch (err) {
+        clearTimeout(timer);
+        if (err.name === "AbortError") {
+            throw new Error(`Timed out checking Ollama at ${ollamaUrl}`);
+        }
+        if (err.message && err.message.includes("Failed to fetch")) {
+            throw new Error(`Cannot reach Ollama at ${ollamaUrl}. Ensure Ollama is installed and running (ollama serve), or switch to Cloud AI in the AI Models tab.`);
+        }
+        throw err;
+    }
+}
+
+async function resolveOllamaModel(requestedModel, ollamaUrl, isVision = false) {
+    const installed = await fetchOllamaInstalledModels(ollamaUrl);
+    if (installed.length === 0) {
+        const cmd = isVision ? "ollama pull qwen2.5vl" : "ollama pull deepseek-r1:1.5b";
+        throw new Error(`Ollama is running at ${ollamaUrl}, but no local models are installed. Run: ${cmd}`);
+    }
+
+    const req = (requestedModel || "").trim();
+    const reqLower = req.toLowerCase();
+    const reqBase = reqLower.split(":")[0];
+
+    const exact = installed.find(name => name.toLowerCase() === reqLower);
+    if (exact) return exact;
+
+    const latest = installed.find(name => name.toLowerCase() === `${reqLower}:latest`);
+    if (latest) return latest;
+
+    const prefixed = installed.find(name => name.toLowerCase().startsWith(`${reqLower}:`));
+    if (prefixed) return prefixed;
+
+    const baseMatch = installed.find(name => name.toLowerCase().split(":")[0] === reqBase);
+    if (baseMatch) return baseMatch;
+
+    if (isVision) {
+        const visionFallback = installed.find(name => /(vl|llava|vision|moondream|minicpm-v|bakllava)/i.test(name));
+        if (visionFallback) return visionFallback;
+    } else {
+        const preferredText = installed.find(name => /(deepseek-r1|mistral|llama3|qwen2\.5(?!vl)|gemma)/i.test(name));
+        if (preferredText) return preferredText;
+    }
+
+    return installed[0];
+}
+
+async function executeOllama(body, ollamaUrl, timeoutMs = 120000, isVision = false) {
+    const resolvedModel = await resolveOllamaModel(body.model, ollamaUrl, isVision);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const payload = {
+        ...body,
+        model: resolvedModel,
+        stream: false,
+        keep_alive: "10m",
+        options: {
+            temperature: 0,
+            ...(body.options || {})
+        }
+    };
 
     try {
         const res = await fetch(`${ollamaUrl}/api/generate`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body),
+            body: JSON.stringify(payload),
             signal: controller.signal
         });
         clearTimeout(timer);
@@ -166,14 +289,14 @@ async function executeOllama(body, ollamaUrl, timeoutMs = 120000) {
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 150)}`);
         if (!text) throw new Error("Empty response from Ollama (possibly overloaded)");
         const data = JSON.parse(text);
-        return data.response || "";
+        return stripThinkTags(data.response || "");
     } catch (err) {
         clearTimeout(timer);
         if (err.name === "AbortError") {
             throw new Error(`Ollama request timed out (${timeoutMs / 1000}s)`);
         }
         if (err.message && err.message.includes("Failed to fetch")) {
-            throw new Error(`Cannot reach Ollama at ${ollamaUrl}. Ensure Ollama is running or switch to Puter.js in AI Models tab.`);
+            throw new Error(`Cannot reach Ollama at ${ollamaUrl}. Ensure Ollama is installed and running (ollama serve), or switch to Cloud AI in the AI Models tab.`);
         }
         throw err;
     }
@@ -212,7 +335,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                         120000
                     );
                 } else {
-                    // Fallback to zero-login Cloud AI
+                    // Fallback to Cloud AI
                     responseText = await executeCloudChat(
                         [{ role: "user", content: request.prompt }],
                         settings.textModel,
@@ -221,56 +344,82 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 }
                 sendResponse({ success: true, data: { response: responseText } });
             } catch (err) {
-                console.error("[DarkSight] Background fetchLLM error:", err);
-                sendResponse({ success: false, error: err.message });
+                if (err.message && err.message.startsWith("RATE_LIMIT:")) {
+                    const sec = parseInt(err.message.split(":")[1], 10) || 45;
+                    sendResponse({ success: false, rateLimited: true, retryAfterMs: sec * 1000, error: err.message });
+                } else {
+                    console.error("[DarkSight] Background fetchLLM error:", err);
+                    sendResponse({ success: false, error: err.message });
+                }
             }
         });
         return true;
     } else if (request.action === "analyzeScreenshot") {
-        chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: "jpeg", quality: 80 }, async (dataUrl) => {
-            if (chrome.runtime.lastError) {
-                sendResponse({ success: false, error: chrome.runtime.lastError.message });
+        getAISettings().then(async (settings) => {
+            if (settings.provider === "cloud") {
+                try {
+                    if (!request.layoutPrompt) {
+                        sendResponse({ success: true, data: { response: "Category: NORMAL" } });
+                        return;
+                    }
+                    const responseText = await executeCloudChat(
+                        [{ role: "user", content: request.layoutPrompt }],
+                        settings.textModel,
+                        60000
+                    );
+                    sendResponse({ success: true, data: { response: responseText || "", usedCloudLayout: true } });
+                } catch (err) {
+                    if (err.message && err.message.startsWith("RATE_LIMIT:")) {
+                        sendResponse({ success: false, rateLimited: true, error: err.message });
+                    } else {
+                        sendResponse({ success: false, error: err.message });
+                    }
+                }
                 return;
             }
 
-            const base64Image = dataUrl.split(',')[1];
-            const settings = await getAISettings();
-
-            try {
-                let responseText = "";
-                if (settings.provider === "cloud") {
-                    // Pollinations text endpoint is non-multimodal; return NORMAL to avoid false positive chatter
-                    responseText = "NORMAL";
-                } else if (settings.provider === "puter" && settings.puterToken) {
-                    responseText = await executePuterChat(
-                        [{
-                            role: "user",
-                            content: [
-                                { type: "text", text: request.prompt },
-                                { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Image}` } }
-                            ]
-                        }],
-                        settings.visionModel,
-                        settings.puterToken,
-                        120000
-                    );
-                } else {
-                    responseText = await executeOllama(
-                        {
-                            model: settings.visionModel,
-                            prompt: request.prompt,
-                            images: [base64Image],
-                            stream: false
-                        },
-                        settings.ollamaUrl,
-                        120000
-                    );
+            chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: "jpeg", quality: 65 }, async (dataUrl) => {
+                if (chrome.runtime.lastError) {
+                    sendResponse({ success: false, error: chrome.runtime.lastError.message });
+                    return;
                 }
-                sendResponse({ success: true, data: { response: responseText } });
-            } catch (err) {
-                console.error("[DarkSight] Background Vision fetch error:", err);
-                sendResponse({ success: false, error: err.message });
-            }
+
+                const base64Image = dataUrl.split(',')[1];
+
+                try {
+                    let responseText = "";
+                    if (settings.provider === "puter" && settings.puterToken) {
+                        responseText = await executePuterChat(
+                            [{
+                                role: "user",
+                                content: [
+                                    { type: "text", text: request.prompt },
+                                    { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Image}` } }
+                                ]
+                            }],
+                            settings.visionModel,
+                            settings.puterToken,
+                            120000
+                        );
+                    } else {
+                        responseText = await executeOllama(
+                            {
+                                model: settings.visionModel,
+                                prompt: request.prompt,
+                                images: [base64Image],
+                                stream: false
+                            },
+                            settings.ollamaUrl,
+                            120000,
+                            true
+                        );
+                    }
+                    sendResponse({ success: true, data: { response: responseText } });
+                } catch (err) {
+                    console.error("[DarkSight] Background Vision fetch error:", err);
+                    sendResponse({ success: false, error: err.message });
+                }
+            });
         });
         return true;
     } else if (request.action === "testAIConnection") {
@@ -278,9 +427,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         getAISettings().then(async (settings) => {
             try {
                 let reply = "";
+                let activeModel = settings.textModel;
                 if (settings.provider === "cloud") {
                     reply = await executeCloudChat(
-                        [{ role: "user", content: "Reply with 'Zero-Login Cloud AI connected successfully!' and nothing else." }],
+                        [{ role: "user", content: "Reply with 'Cloud AI connected successfully!' and nothing else." }],
                         settings.textModel,
                         25000
                     );
@@ -292,14 +442,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                         25000
                     );
                 } else {
+                    activeModel = await resolveOllamaModel(settings.textModel, settings.ollamaUrl, false);
                     reply = await executeOllama(
                         {
-                            model: settings.textModel,
+                            model: activeModel,
                             prompt: "Reply with the word 'Ollama connected successfully!' and nothing else.",
-                            stream: false
+                            stream: false,
+                            think: false
                         },
                         settings.ollamaUrl,
-                        25000
+                        90000,
+                        false
                     );
                 }
                 const latency = Date.now() - startTime;
@@ -312,8 +465,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 }
                 sendResponse({
                     success: true,
-                    provider: settings.provider === "cloud" ? "Cloud AI (Zero-Login)" : settings.provider,
-                    model: settings.textModel,
+                    provider: settings.provider === "cloud" ? "Cloud AI" : (settings.provider === "ollama" ? "Ollama (Local)" : settings.provider),
+                    model: activeModel,
                     latencyMs: latency,
                     reply: (reply || "").trim()
                 });

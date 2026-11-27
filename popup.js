@@ -1,7 +1,7 @@
 /* =========================================================
    DARKSIGHT POPUP CONTROLLER
    - Dual Independent Engines: Dark Patterns & Ad Blocker
-   - Separate Per-Site & Global Controls
+   - Separate Per-Site, Dismissed Highlight & Global Controls
    ========================================================= */
 
 // Navigation Tabs
@@ -12,6 +12,9 @@ const tabPanes = document.querySelectorAll(".tab-pane");
 const modeButtons = document.querySelectorAll(".mode-btn");
 const dpMasterToggle = document.getElementById("master-toggle");
 const dpSiteToggle = document.getElementById("site-toggle");
+const dismissedBar = document.getElementById("dismissed-bar");
+const dismissedText = document.getElementById("dismissed-text");
+const restoreDismissedBtn = document.getElementById("restore-dismissed-btn");
 
 // Ad Blocker Elements
 const adblockMasterToggle = document.getElementById("adblock-master-toggle");
@@ -23,6 +26,16 @@ const adblockCountEl = document.getElementById("adblock-count");
 const ytShieldBadge = document.getElementById("yt-shield-badge");
 
 let currentHostname = "";
+
+function updateDismissedBar(count) {
+    if (!dismissedBar || !dismissedText) return;
+    if (count > 0) {
+        dismissedBar.style.display = "flex";
+        dismissedText.innerText = `${count} highlight${count === 1 ? "" : "s"} turned off on this site`;
+    } else {
+        dismissedBar.style.display = "none";
+    }
+}
 
 /* =========================================================
    TAB SWITCHING LOGIC
@@ -60,6 +73,7 @@ chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
         "dp_mode",
         "dp_enabled",
         "disabled_sites",
+        "dismissed_patterns_by_site",
         "adblock_enabled",
         "adblock_disabled_sites",
         "ai_provider",
@@ -102,6 +116,10 @@ chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
             dpSiteToggle.disabled = true;
         }
 
+        const dismissedMap = res.dismissed_patterns_by_site || {};
+        const siteDismissed = (currentHostname && Array.isArray(dismissedMap[currentHostname])) ? dismissedMap[currentHostname] : [];
+        updateDismissedBar(siteDismissed.length);
+
         // 2. Ad Blocker State Setup
         const adblockEnabled = res.adblock_enabled !== false; // Default: true
         const adblockDisabledSites = res.adblock_disabled_sites || [];
@@ -130,6 +148,9 @@ chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
                 if (struct) struct.innerText = response.structuralCount || 0;
                 const vis = document.getElementById("visual-count");
                 if (vis) vis.innerText = response.visualCount || 0;
+                if (response.dismissedCount !== undefined) {
+                    updateDismissedBar(response.dismissedCount);
+                }
             }
         });
 
@@ -223,6 +244,31 @@ if (dpSiteToggle) {
     });
 }
 
+if (restoreDismissedBtn) {
+    restoreDismissedBtn.addEventListener("click", () => {
+        if (!currentHostname) return;
+        chrome.storage.local.get(["dismissed_patterns_by_site"], (res) => {
+            const map = res.dismissed_patterns_by_site || {};
+            delete map[currentHostname];
+            chrome.storage.local.set({ dismissed_patterns_by_site: map }, () => {
+                updateDismissedBar(0);
+                chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+                    if (tabs[0] && tabs[0].id) {
+                        chrome.tabs.sendMessage(tabs[0].id, { action: "restoreDismissed" }, (resp) => {
+                            if (!chrome.runtime.lastError && resp) {
+                                const txt = document.getElementById("text-count");
+                                if (txt) txt.innerText = resp.textualCount || 0;
+                                const vis = document.getElementById("visual-count");
+                                if (vis) vis.innerText = resp.visualCount || 0;
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    });
+}
+
 /* =========================================================
    AD BLOCKER HANDLERS (INDEPENDENT)
    ========================================================= */
@@ -252,7 +298,6 @@ if (adblockMasterToggle) {
     adblockMasterToggle.addEventListener("change", (e) => {
         const isEnabled = e.target.checked;
         chrome.storage.local.set({ adblock_enabled: isEnabled }, () => {
-            // Sync background declarativeNetRequest rules
             chrome.runtime.sendMessage({ action: "syncAdBlock" }).catch(() => {});
         });
 
@@ -283,7 +328,6 @@ if (adblockSiteToggle) {
             }
 
             chrome.storage.local.set({ adblock_disabled_sites: disabledSites }, () => {
-                // Sync dynamic whitelist rules in background
                 chrome.runtime.sendMessage({ action: "syncAdBlock" }).catch(() => {});
             });
 
@@ -311,6 +355,9 @@ chrome.runtime.onMessage.addListener((msg) => {
         if (msg.visualCount !== undefined) {
             const visCountEl = document.getElementById("visual-count");
             if (visCountEl) visCountEl.innerText = msg.visualCount;
+        }
+        if (msg.dismissedCount !== undefined) {
+            updateDismissedBar(msg.dismissedCount);
         }
     }
 });
@@ -347,7 +394,7 @@ if (reloadPageBtn) {
 
 const CLOUD_TEXT_MODELS = [
     { id: "openai", name: "GPT-4o Mini (Default • Fast & Free)" },
-    { id: "deepseek", name: "DeepSeek-R1 (Zero-Login Cloud Reasoning)" },
+    { id: "deepseek", name: "DeepSeek-R1 (Cloud Reasoning)" },
     { id: "mistral", name: "Mistral Small (Fast Classifier)" },
     { id: "qwen", name: "Qwen 2.5 72B (Alibaba Cloud)" },
     { id: "llama", name: "Llama 3.3 70B (Meta AI)" },
@@ -361,10 +408,11 @@ const CLOUD_VISION_MODELS = [
 ];
 
 const OLLAMA_TEXT_MODELS = [
-    { id: "deepseek-r1", name: "DeepSeek-R1 (1.5B/7B) • Default Local CoT" },
+    { id: "deepseek-r1:1.5b", name: "DeepSeek-R1 (1.5B) • Recommended Lightweight Local" },
+    { id: "deepseek-r1", name: "DeepSeek-R1 (Auto / 7B) • Local CoT" },
     { id: "mistral", name: "Mistral (7B) • Schaefer Taxonomy" },
     { id: "llama3", name: "Llama 3 (8B) • Meta AI" },
-    { id: "qwen2.5", name: "Qwen 2.5 • Alibaba Cloud" },
+    { id: "qwen2.5", name: "Qwen 2.5 • Alibaba Local" },
     { id: "custom", name: "Custom Ollama Model..." }
 ];
 
@@ -373,6 +421,8 @@ const OLLAMA_VISION_MODELS = [
     { id: "llava", name: "LLaVA (7B) • Baseline Vision" },
     { id: "custom", name: "Custom Ollama Vision Model..." }
 ];
+
+const CLOUD_ONLY_MODEL_IDS = new Set(["openai", "deepseek", "qwen", "llama"]);
 
 const providerBtnCloud = document.getElementById("provider-btn-cloud");
 const providerBtnOllama = document.getElementById("provider-btn-ollama");
@@ -436,7 +486,6 @@ function checkAIHealth() {
     });
 }
 
-// Automatically check AI status whenever popup opens
 checkAIHealth();
 
 function renderModelDropdown(selectEl, customInputEl, models, selectedValue) {
@@ -468,22 +517,42 @@ function renderModelDropdown(selectEl, customInputEl, models, selectedValue) {
     }
 }
 
+const OLLAMA_PRESET_MODEL_IDS = new Set([
+    "deepseek-r1:1.5b", "deepseek-r1", "mistral", "llama3", "qwen2.5", "qwen2.5vl", "llava"
+]);
+
+function resolveProviderModels(provider, res = {}) {
+    if (provider === "ollama") {
+        const rawText = res.ollama_text_model || res.ai_text_model || "deepseek-r1:1.5b";
+        const rawVision = res.ollama_vision_model || res.ai_vision_model || "qwen2.5vl";
+        return {
+            textModel: CLOUD_ONLY_MODEL_IDS.has(rawText) ? "deepseek-r1:1.5b" : rawText,
+            visionModel: CLOUD_ONLY_MODEL_IDS.has(rawVision) ? "qwen2.5vl" : rawVision
+        };
+    }
+    const rawCloudText = res.cloud_text_model || res.ai_text_model || "openai";
+    const rawCloudVision = res.cloud_vision_model || res.ai_vision_model || "openai";
+    return {
+        textModel: (rawCloudText !== "mistral" && OLLAMA_PRESET_MODEL_IDS.has(rawCloudText)) ? "openai" : rawCloudText,
+        visionModel: OLLAMA_PRESET_MODEL_IDS.has(rawCloudVision) ? "openai" : rawCloudVision
+    };
+}
+
 function updateAIProviderUI(provider, res = {}) {
     activeAIProvider = (provider === "ollama") ? "ollama" : "cloud";
+    const resolved = resolveProviderModels(activeAIProvider, res);
 
     if (providerBtnCloud && providerBtnOllama) {
         if (activeAIProvider === "cloud") {
             providerBtnCloud.classList.add("active");
             providerBtnOllama.classList.remove("active");
-            if (settingsProviderTitle) settingsProviderTitle.textContent = "Zero-Login Cloud AI";
-            if (settingsProviderSub) settingsProviderSub.textContent = "100% Free • Zero Setup • No Accounts Needed";
+            if (settingsProviderTitle) settingsProviderTitle.textContent = "Cloud AI";
+            if (settingsProviderSub) settingsProviderSub.textContent = "100% Free • Ready to Use • No Accounts Needed";
             if (sectionCloudStatus) sectionCloudStatus.style.display = "block";
             if (sectionOllamaUrl) sectionOllamaUrl.style.display = "none";
 
-            const textModel = res.ai_text_model || "openai";
-            const visionModel = res.ai_vision_model || "openai";
-            renderModelDropdown(selectTextModel, inputCustomTextModel, CLOUD_TEXT_MODELS, textModel);
-            renderModelDropdown(selectVisionModel, inputCustomVisionModel, CLOUD_VISION_MODELS, visionModel);
+            renderModelDropdown(selectTextModel, inputCustomTextModel, CLOUD_TEXT_MODELS, resolved.textModel);
+            renderModelDropdown(selectVisionModel, inputCustomVisionModel, CLOUD_VISION_MODELS, resolved.visionModel);
         } else {
             providerBtnOllama.classList.add("active");
             providerBtnCloud.classList.remove("active");
@@ -492,29 +561,28 @@ function updateAIProviderUI(provider, res = {}) {
             if (sectionCloudStatus) sectionCloudStatus.style.display = "none";
             if (sectionOllamaUrl) sectionOllamaUrl.style.display = "block";
 
-            const textModel = res.ai_text_model || "deepseek-r1";
-            const visionModel = res.ai_vision_model || "qwen2.5vl";
-            renderModelDropdown(selectTextModel, inputCustomTextModel, OLLAMA_TEXT_MODELS, textModel);
-            renderModelDropdown(selectVisionModel, inputCustomVisionModel, OLLAMA_VISION_MODELS, visionModel);
+            renderModelDropdown(selectTextModel, inputCustomTextModel, OLLAMA_TEXT_MODELS, resolved.textModel);
+            renderModelDropdown(selectVisionModel, inputCustomVisionModel, OLLAMA_VISION_MODELS, resolved.visionModel);
         }
     }
 
     if (cloudStatusBadge && cloudUserLabel) {
-        cloudStatusBadge.className = "puter-badge active";
-        cloudStatusBadge.textContent = "Active & Ready";
-        cloudUserLabel.textContent = "Zero-Login Cloud Engine";
+        cloudUserLabel.textContent = activeAIProvider === "ollama" ? "Ollama Local Engine" : "Cloud AI Engine";
     }
 
-    if (inputOllamaUrl && res.ollama_url) {
-        inputOllamaUrl.value = res.ollama_url;
+    if (inputOllamaUrl) {
+        inputOllamaUrl.value = res.ollama_url || "http://127.0.0.1:11434";
     }
 }
 
-// Initialize AI settings from storage
 chrome.storage.local.get([
     "ai_provider",
     "ai_text_model",
     "ai_vision_model",
+    "ollama_text_model",
+    "ollama_vision_model",
+    "cloud_text_model",
+    "cloud_vision_model",
     "ollama_url"
 ], (res) => {
     let provider = res.ai_provider || "cloud";
@@ -522,33 +590,62 @@ chrome.storage.local.get([
     updateAIProviderUI(provider, res);
 });
 
-// Provider toggle listeners
 if (providerBtnCloud) {
     providerBtnCloud.addEventListener("click", () => {
-        chrome.storage.local.get(["ai_text_model", "ai_vision_model"], (res) => {
-            chrome.storage.local.set({ ai_provider: "cloud" });
-            updateAIProviderUI("cloud", res);
+        chrome.storage.local.get(["ai_text_model", "ai_vision_model", "cloud_text_model", "cloud_vision_model", "ollama_url"], (res) => {
+            const models = resolveProviderModels("cloud", res);
+            chrome.storage.local.set({
+                ai_provider: "cloud",
+                ai_text_model: models.textModel,
+                ai_vision_model: models.visionModel,
+                cloud_text_model: models.textModel,
+                cloud_vision_model: models.visionModel
+            }, () => {
+                updateAIProviderUI("cloud", res);
+                checkAIHealth();
+            });
         });
     });
 }
 
 if (providerBtnOllama) {
     providerBtnOllama.addEventListener("click", () => {
-        chrome.storage.local.get(["ai_text_model", "ai_vision_model", "ollama_url"], (res) => {
-            chrome.storage.local.set({ ai_provider: "ollama" });
-            updateAIProviderUI("ollama", res);
+        chrome.storage.local.get(["ai_text_model", "ai_vision_model", "ollama_text_model", "ollama_vision_model", "ollama_url"], (res) => {
+            const models = resolveProviderModels("ollama", res);
+            chrome.storage.local.set({
+                ai_provider: "ollama",
+                ai_text_model: models.textModel,
+                ai_vision_model: models.visionModel,
+                ollama_text_model: models.textModel,
+                ollama_vision_model: models.visionModel
+            }, () => {
+                updateAIProviderUI("ollama", res);
+                checkAIHealth();
+            });
         });
     });
 }
 
-// Text model dropdown change
+function saveSelectedModel(kind, value) {
+    const isText = kind === "text";
+    const payload = isText ? { ai_text_model: value } : { ai_vision_model: value };
+    if (activeAIProvider === "ollama") {
+        payload[isText ? "ollama_text_model" : "ollama_vision_model"] = value;
+    } else {
+        payload[isText ? "cloud_text_model" : "cloud_vision_model"] = value;
+    }
+    chrome.storage.local.set(payload, () => {
+        if (isText) checkAIHealth();
+    });
+}
+
 if (selectTextModel) {
     selectTextModel.addEventListener("change", () => {
         if (selectTextModel.value === "custom") {
             if (inputCustomTextModel) inputCustomTextModel.style.display = "block";
         } else {
             if (inputCustomTextModel) inputCustomTextModel.style.display = "none";
-            chrome.storage.local.set({ ai_text_model: selectTextModel.value });
+            saveSelectedModel("text", selectTextModel.value);
         }
     });
 }
@@ -556,18 +653,17 @@ if (selectTextModel) {
 if (inputCustomTextModel) {
     inputCustomTextModel.addEventListener("input", () => {
         const val = inputCustomTextModel.value.trim();
-        if (val) chrome.storage.local.set({ ai_text_model: val });
+        if (val) saveSelectedModel("text", val);
     });
 }
 
-// Vision model dropdown change
 if (selectVisionModel) {
     selectVisionModel.addEventListener("change", () => {
         if (selectVisionModel.value === "custom") {
             if (inputCustomVisionModel) inputCustomVisionModel.style.display = "block";
         } else {
             if (inputCustomVisionModel) inputCustomVisionModel.style.display = "none";
-            chrome.storage.local.set({ ai_vision_model: selectVisionModel.value });
+            saveSelectedModel("vision", selectVisionModel.value);
         }
     });
 }
@@ -575,11 +671,16 @@ if (selectVisionModel) {
 if (inputCustomVisionModel) {
     inputCustomVisionModel.addEventListener("input", () => {
         const val = inputCustomVisionModel.value.trim();
-        if (val) chrome.storage.local.set({ ai_vision_model: val });
+        if (val) saveSelectedModel("vision", val);
     });
 }
 
-// Ollama endpoint URL input
+if (inputOllamaUrl) {
+    inputOllamaUrl.addEventListener("change", () => {
+        if (activeAIProvider === "ollama") checkAIHealth();
+    });
+}
+
 if (inputOllamaUrl) {
     inputOllamaUrl.addEventListener("input", () => {
         const val = inputOllamaUrl.value.trim();
@@ -587,7 +688,6 @@ if (inputOllamaUrl) {
     });
 }
 
-// Test AI Connection button
 if (btnTestAI) {
     btnTestAI.addEventListener("click", () => {
         btnTestAI.disabled = true;
