@@ -1578,3 +1578,11 @@ eliably bind to active e-commerce elements with ccurately identifies manipulati
 #### Report Revision Pass (Embedded Declaration, Letter of Acceptance, and Acknowledgment)
 - Inserted **Declaration** (p. 2), **Letter of Acceptance** (p. 3), and **Acknowledgment** (p. 4) directly after the cover page in `DarkSight_CSE400C_Report.tex` ahead of the **Abstract** (p. 5) and **Table of Contents** (pp. 6–7), indexing all three front-matter sections inside the Table of Contents.
 - Recompiled [DarkSight_CSE400C_Report.pdf](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/DarkSight_CSE400C_Report.pdf) via `tectonic` (`TECTONIC_EXIT=0`, `42 pages`, `3,743,634` bytes, zero errors or warnings) and visually inspected pages `1–42`.
+
+#### GitHub Sync & Pen Drive Delivery (2026-11-29)
+- **GitHub Push (`tashfinn/DarkSight`, `origin/main`)**:
+  - Respected `.gitignore` to keep the Chrome Web Store repository focused on extension source and documentation.
+  - Committed and pushed commit `4836b35` (`4a7ee75..4836b35 main -> main`) containing `manifest.json` (unused `scripting` permission removed) and `PROJECT_LOG.md`.
+- **Pen Drive Bundle (`G:\DarkSight`, drive `Tashfin (G:)`)**:
+  - Preserved existing files on `G:\` (`CSE400C Slide (Final) .pdf`, `DarkSight_Declaration_Acceptance_Acknowledgment.pdf`, `Links.txt`).
+  - Mirrored clean extension source (`manifest.json`, scripts, stylesheets, `lib/`, `logo/`, `rulesets/`, `web_accessible_resources/`), release ZIP (`dist/darksight-v1.5.2.zip`), docs, `DarkSight_CSE400C_Report.pdf` (42-page final compiled PDF) + `DarkSight_CSE400C_Report.tex` + `report_assets/`, presentation slides & scripts (`CSE400C Slide (Final) .pdf`, `DarkSight_Presentation_Scripts.pdf`, `DarkSight_Defense_Script_and_QA_Prep.pdf`), `DarkSight_Demo_ICPC2027.mp4`, `icpc2027-td-paper8.pdf` + `paper resources/`, `User_Evaluation_Survey_Responses.xlsx`, evaluation CSVs/`tests/`/`test_screenshots/`, and `store_assets/` into `G:\DarkSight\`.
