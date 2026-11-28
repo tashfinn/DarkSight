@@ -1398,3 +1398,183 @@ eliably bind to active e-commerce elements with ccurately identifies manipulati
   - Rebuilt clean MV3 archive `dist/darksight-v1.5.2.zip` (`1,497,127` bytes, `62` files) via `package.ps1` and copied it directly to Desktop (`C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip`).
   - Verified syntax/JSON and committed & pushed tracked extension and documentation updates to GitHub (`origin/main`).
 - **Next Logical Steps**: Upload `C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip` to the Chrome Web Store Developer Dashboard (`Package` -> `Upload new package`) and submit `v1.5.2` for review.
+
+## Added Final Author Details to Paper (November 27, 2026 - Update 82)
+- **Accomplished**:
+  - Replaced the 5 author placeholders in `paper resources/icse2027_package/main.tex` with `Proma Chowdhury`, `Miftahul Islam Tashfin`, `Nipu Basher`, `Muntasir Ahmed Rifat`, and `Mahbubur Rahman Ovi` (all `East West University`, `Dhaka, Bangladesh` with provided emails/IDs).
+  - Verified local compilation with `tectonic` remains strictly **5 pages** (`Output written on main.xdv (5 pages, 274280 bytes)`), updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`714,102` bytes).
+- **Next Logical Steps**: Confirm whether `2022-3-60-034` should also include `@std.ewubd.edu`, upload `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf, and submit to ICPC 2027.
+
+## Removed Mistral Name from Results Table (November 27, 2026 - Update 83)
+- **Accomplished**:
+  - Replaced `Text: Tier 2 Mistral Only` with `Text: Tier 2 LLM Only` in Table I (`paper resources/icse2027_package/main.tex`, line 195), confirming zero remaining occurrences of `Mistral` in `main.tex`.
+  - Recompiled with `tectonic` (still strictly **5 pages**), updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip`.
+- **Next Logical Steps**: Upload `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf for final submission export.
+
+## Reordered Authors, Fixed Rifat Email & Synced d:\main.tex (November 27, 2026 - Update 84)
+- **Accomplished**:
+  - Updated `d:\main.tex` (and synced identically to `paper resources/icse2027_package/main.tex`) with the requested author rotation (`1->5`, `2->1`, `3->2`, `4->3`, `5->4`): (1) `Miftahul Islam Tashfin`, (2) `Nipu Basher`, (3) `Muntasir Ahmed Rifat` (`2022-1-60-333@std.ewubd.edu`), (4) `Mahbubur Rahman Ovi`, (5) `Proma Chowdhury`, keeping the updated prose Abstract URLs and `Implementation Details` edits.
+  - Replaced `Text: Tier 2 Mistral Only` with `Text: Tier 2 LLM Only` in Table I of `d:\main.tex` (0 remaining `Mistral` mentions).
+  - Compiled cleanly with `tectonic` to **5 pages** (`272,428` xdv bytes, zero overfull `\vbox` warnings), updated `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources/DarkSight_ICSE2027_Overleaf.zip` (`714,047` bytes).
+- **Next Logical Steps**: Upload `d:\main.tex` or `paper resources/DarkSight_ICSE2027_Overleaf.zip` to Overleaf and submit final camera-ready / review PDF.
+
+---
+
+## Update 85: Re-applied Paper Updates Directly to Reverted `d:\main.tex` & Rebuilt Overleaf Package (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Detected that `d:\main.tex` had been saved over with the older author order (Proma Chowdhury first, Muntasir Ahmed Rifat email `2022-1-60-265@std.ewubd.edu`, and `Text: Tier 2 Mistral Only` in Table I), alongside the user's condensed single-paragraph `Threats to Validity`.
+  - Preserved the user's condensed `Threats to Validity` paragraph verbatim and applied the requested changes directly to `d:\main.tex`: reordered authors (`Miftahul Islam Tashfin`, `Nipu Basher`, `Muntasir Ahmed Rifat` with `2022-1-60-333@std.ewubd.edu`, `Mahbubur Rahman Ovi`, `Proma Chowdhury`) and changed Table I row 2 to `Text: Tier 2 LLM Only`.
+  - Synced `d:\main.tex` to `paper resources/icse2027_package/main.tex`, verified compilation with portable `tectonic.exe`, and rebuilt `DarkSight_ICSE2027_Tool_Paper_preview.pdf` (`543,646` bytes) and `DarkSight_ICSE2027_Overleaf.zip` (`713,770` bytes).
+- **Next Logical Steps**:
+  - Upload `d:\main.tex` (or `DarkSight_ICSE2027_Overleaf.zip`) to Overleaf and submit the Chrome Web Store `darksight-v1.5.2.zip` release if not yet published.
+
+---
+
+## Update 86: Updated First Author Email in Paper (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Updated first author (`Miftahul Islam Tashfin`) email to `2022-3-60-034@std.ewubd.edu` in `d:\main.tex` and synced to `paper resources/icse2027_package/main.tex`.
+  - Recompiled PDF and rebuilt Overleaf ZIP.
+
+---
+
+## Update 87: Fixed Chrome Web Store `Purple Potassium` Rejection (`scripting` Permission) (2026-11-27)
+- **Files Modified**:
+  - `manifest.json`
+  - `C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip`
+  - `C:\Users\mwtsf\Desktop\DarkSight_CWS_Screenshots\01..04_*.png`
+- **Summary of Changes**:
+  - Audited all `chrome.*` API calls across extension JS files (`adblocker.js`, `auth.js`, `background.js`, `content.js`, `popup.js`) in response to Chrome Web Store rejection (`Purple Potassium`: unused `scripting` permission).
+  - Removed `"scripting"` from `manifest.json` `permissions` (confirmed zero `chrome.scripting` calls exist; `storage`, `declarativeNetRequest`, `declarativeNetRequestWithHostAccess`, `tabs`, `webRequest`, and `activeTab` are actively used).
+  - Rebuilt `C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip` and created 4 compliant `1280×800` 24-bit RGB PNG store listing screenshots in `C:\Users\mwtsf\Desktop\DarkSight_CWS_Screenshots\`.
+- **Next Logical Steps**:
+  - Re-upload `C:\Users\mwtsf\Desktop\darksight-v1.5.2.zip` and the 4 screenshots to the Chrome Web Store Developer Dashboard, and commit/push `manifest.json` to GitHub if needed.
+
+---
+
+## Update 88: Shortened Future Work & Expanded References to 32 on 5 Pages (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/icse2027_package/references.bib`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Shortened the Future Work sentence in Section VII (Conclusion) to a concise 3-line roadmap.
+  - Added 10 verified peer-reviewed references (`chen2023uiguard`, `soe2020`, `gray2024ontology`, `moser2019`, `bhoot2020`, `toth2022`, `bouhoula2024`, `bosch2016`, `kollmer2023`, `gray2021felt`), bringing total cited references from 22 to **32**.
+  - Adjusted float/table spacing (`Table II` column width to `6.5cm` and `\IEEEbibitemsep{0pt}`) so **Pages 1–4** hold all main content including Section VII (Conclusion) and **Page 5** holds only the 32 **References**.
+  - Compiled cleanly with `tectonic` (`5 pages`, `284,680` bytes XDV) and rebuilt `DarkSight_ICSE2027_Overleaf.zip` (`714,670` bytes).
+
+---
+
+## Update 89: Named Demo Storefront in Section IV (`ShopNova Electronics`) (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Updated the opening sentence of Section IV (Tool Demonstration and User Workflow) to explicitly name the controlled e-commerce testbed storefront (`ShopNova Electronics`, Fig. 2) shown in the usage scenario screenshots.
+  - Recompiled with `tectonic` (`5 pages` intact: Pages 1–4 content + Page 5 references) and rebuilt `DarkSight_ICSE2027_Overleaf.zip`.
+
+---
+
+## Update 90: Restored Full Conclusion on Page 4 & Clean Page 5 References (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Restored the full Section VII (**Conclusion**) text (keeping the shortened Future Work sentence) and tuned Page 4 float/table spacing so **Pages 1–4** hold all main content ending cleanly with **VII. Conclusion** at the bottom-right of Page 4, and **Page 5** holds **only References** (`[1]`–`[32]`).
+  - Compiled cleanly with `tectonic` (`5 pages`, zero `Overfull \vbox` warnings) and rebuilt `DarkSight_ICSE2027_Overleaf.zip` (`714,652` bytes).
+
+---
+
+## Update 91: Restored Original Full Layout with Expanded Threats & Conclusion on Page 4 (2026-11-27)
+- **Files Modified**:
+  - `d:\main.tex`
+  - `paper resources/icse2027_package/main.tex`
+  - `paper resources/DarkSight_ICSE2027_Tool_Paper_preview.pdf`
+  - `paper resources/DarkSight_ICSE2027_Overleaf.zip`
+- **Summary of Changes**:
+  - Restored full `\textwidth` width for `Fig. 2`, original float spacing (`7pt`, `6pt`, `8pt`), original `Table I` (`arraystretch=1.1`) and `Table II` (`arraystretch=1.04`, `p{5.8cm}c`), and the full text of Sections `V.A`, `V.B`, and `V.C` (plus `\setlist{nosep,leftmargin=*}` and pinned `Table II` `[!t]` at top-left of Page 4).
+  - Expanded Section VI (**Threats to Validity**) and Section VII (**Conclusion**, keeping concise Future Work) so Page 4's entire right column fills cleanly down to the bottom margin, while **Page 5** starts cleanly at the top-left with **References** (`[1]`–`[32]`).
+  - Verified strictly 5 pages (`280,536` bytes XDV) and rebuilt `DarkSight_ICSE2027_Overleaf.zip` (`714,630` bytes).
+
+
+### Update 92: Clean Rollback of Paper (`main.tex`) with 32 References (ICSE 2027)
+- **Action**: Rolled back `d:\main.tex` and `paper resources\icse2027_package\main.tex` cleanly to the user's baseline attached PDF text and layout (full `\textwidth` `Fig. 2`, original `Table I` / `Table II`, original spacing, and Sections I–VII) while keeping all **32** verified bibliography entries (`[1]`–`[32]`) in `references.bib`.
+- **Verification**: Compiled via `tectonic` (`BIBITEM_COUNT=32`), updated `paper resources\DarkSight_ICSE2027_Tool_Paper_preview.pdf`, and rebuilt `paper resources\DarkSight_ICSE2027_Overleaf.zip` (`714,830` bytes). Ready for targeted page-4 / page-5 alignment adjustments per user instruction.
+
+
+### Update 93: Live Amazon.com Screenshots in Fig. 2, Section IV Website Mention & Page 4/5 Balance
+- **Real Website Workflow Screenshots**: Re-captured 2x DPI live screenshots of DarkSight v1.5.2 running on `Amazon.com` across Highlight & Explain (`HLE` + hover tooltip), Switch (`SW` neutral copy), and Hide (`HD` element hiding) via `scratch\capture_amazon_fig2.js`, and rebuilt `paper resources\icse2027_package\Fig2_User_Usage_Flow.png` (`554,556` bytes).
+- **Section IV & Caption**: Explicitly named **Amazon.com** in `Section IV` (`Tool Demonstration and User Workflow`) and `Fig. 2`'s caption (`main.tex`).
+- **Conclusion, Threats & Layout**: Added `\ifXeTeX` Times fallback (`Times New Roman`) so local Tectonic matches Overleaf Times metrics cleanly without affecting Overleaf `pdflatex`. Refined `Section VI` and `Section VII` (shorter fixed `"In future work"` sentence + fuller preceding summary), keeping `Pages 1–4` content ending cleanly with `Conclusion` on Page 4 and `References [1]`–`[32]` on `Page 5` (`5` pages total, `857,618` byte Overleaf ZIP).
+
+
+### Update 94: Removed All Latency / Millisecond Mentions Across Paper
+- **Changes**: Removed all references to extension latency and per-element execution times (`with low browser latency` in Abstract, `2 ms` in Section I, `Latency, measured in milliseconds per element` and `0.5 ms` in Section V.B, and `network latency` -> `page load variations` in Section VI) in `d:\main.tex` and `paper resources\icse2027_package\main.tex`.
+- **Verification**: `Select-String` confirmed zero remaining `latency`, `millisecond`, or `ms` mentions; recompiled cleanly (`5 pages`, `32` `\bibitem` entries) and rebuilt `DarkSight_ICSE2027_Overleaf.zip` (`857,583` bytes).
+
+
+### Update 95: AidUI ContextDP Clean Evaluation Audit & Slide Updates
+- **Verified AidUI Metrics**: Audited `full_vision_evaluation_results.csv` (`1,008` rows) directly against `datasets\AidUI\evaluation\evaluation_dataset\{mobile,web}\bounding-boxes.json` (`258` DP screens, `243` clean `NO DP` screens = `501` ContextDP images). Excluding the `501` empty-output macOS AppleDouble `._*` metadata entries and `1` read error, `Qwen2.5-VL` evaluated `500` clean ContextDP screenshots with **`69.40%` overall accuracy (`347/500`)**, **`60.47%` DP recall (`156/258`)** (`3.5x` `LLaVA-7B`'s `17.05%` zero-shot baseline), and **`78.93%` clean UI specificity (`191/242`)**.
+- **Slides Created**: Generated [aidui_updated_slides.html](file:///d:/Work/PROJECTS/CSE400%20[CAPSTONE]/DarkSight/aidui_updated_slides.html) and rendered 2x PNG slide previews (`slide_aidui_dataset.png`, `slide_aidui_results.png`) for both AidUI presentation slides.
+
+---
+### Presentation Speech Script Update (2026-11-28)
+- Read all 36 pages of `CSE400C_Slide.pdf` (Cover + numbered Slides 1–33 + Conclusion + Thank You).
+- Created `DarkSight_Presentation_Scripts.html` and compiled `DarkSight_Presentation_Scripts.pdf` (4 A4 pages, 1 speaker per page, easy spoken English at ~130 WPM / 3 min each):
+  - **Speaker 1 — Nipu Basher**: Slides 1–9 (+ Cover), 3:00
+  - **Speaker 2 — Miftahul Islam Tashfin**: Slides 10–18, 3:00
+  - **Speaker 3 — Mahbubur Rahman Ovi**: Slides 19–27, 3:00
+  - **Speaker 4 — Muntasir Ahmed Rifat**: Slides 28–33 (+ Conclusion & Thank You), 3:00
+- Verified the 4-page PDF layout visually.
+
+
+---
+
+### Session Update (Nov 28, 2026 — CSE400C Final Capstone Project Report Generation & Verification)
+- **Deliverables Created**:
+  - Authored complete 39-page **CSE400C Project Report** LaTeX source at `DarkSight_CSE400C_Report.tex` and compiled final deliverable `DarkSight_CSE400C_Report.pdf` (`5,002,790` bytes, `TECTONIC_EXIT=0`, 37 references, zero overfull `\hbox` or undefined citation/reference warnings) using portable `tectonic.exe`.
+  - Organized 22 verified figures, logos, architecture diagrams, real-world dark pattern examples, Chrome Web Store / live site captures (`Amazon`, `Daraz Bangladesh`, `AliExpress`, `Booking.com`), and rendered vector assets cleanly inside `report_assets/` (including high-resolution rendered `ewu_logo.png` and cropped `fig_phase1_ingestion.png`).
+- **Key Report Updates & Audited Empirical Facts**:
+  - Updated CSE400B cover page template (`DarkSight_Capstone_Report.tex`) to **CSE400C Project Report**, supervised by **Proma Chowdhury** (`Lecturer, Department of Computer Science and Engineering`, East West University), with submission date **29th November, 2026**, retaining all four student members and IDs.
+  - Documented full CSE400C `v1.5.2` evolution: Chrome Web Store publication, 3-tab extension popup dashboard (`Patterns`, `Ads`, `AI Models`), unclipped RAF-synced overlay portals (`#dp-overlay-root`, `#dp-overlay-fixed-root`), dual inference backends (Cloud AI + Local Ollama `/api/tags` + `<think>` stripping), and native `18,982`-rule Manifest V3 `declarativeNetRequest` Ad Shield + YouTube ad defusing (`yt_defuser.js`).
+  - Integrated verified evaluation results: Mathur text corpus (`1,818` items; Tier 1 Regex `24.42%` -> Hybrid T1+T2 `70.63%`, `DeepSeek-R1` standalone `69.69%` over `1,795` valid answers), why `Recall` instead of `F1` on positives-only datasets, AidUI ContextDP visual audit (`1,007` raw -> `69.31%`; `500` clean audited screenshots filtering `501` AppleDouble files -> `69.40%` accuracy, `60.47%` DP recall = `3.5x` `LLaVA-7B` `17.05%`, `78.93%` clean-UI specificity), expanded `n = 23` CSE vs. Non-CSE user study (`43` survey questions), and `AppRay` (ASE 2026) + `DPGuard / 50 Shades` (arXiv 2025) multi-image cross-page trajectory future work.
+- **Verification**: Visually inspected rendered pages `1–39` of `DarkSight_CSE400C_Report.pdf` and iteratively refined `Table 1`, `Figure 12`, `Table 6`, `Figure 14`, `Figure 15`, and `Figure 16` PGFPlots charts until all labels, bars, captions, and margins rendered cleanly without overlap.
+
+#### Report Revision Pass (Removed Specific Figures, Evolution Framing & Ad Blocker Content)
+- **Removed Sections & Figures**:
+  - Removed the three-column `Figure 1` (`fig:psychology`: Cognitive Biases / FOMO Pressure / Decision Fatigue) and its prose reference from Section 1.1.
+  - Changed Section 1.3 heading from `Project Scope, CSE400B-to-CSE400C Evolution, and Objectives` to `Project Scope and Objectives` and removed `CSE400B`/`CSE400C` phase-evolution wording from body text (keeping `CSE400C Project Report` strictly on the cover page).
+  - Removed `Figure 13` (`fig:live_sites`: Daraz Bangladesh, AliExpress, Booking.com live captures) and its Section 6.2 description; retitled Section 6.2 to `Live E-Commerce Workflow and Countermeasure Verification`.
+  - Removed every reference to the native ad/tracker blocker, `declarativeNetRequest` rulesets, `adblocker.js`, `yt_defuser.js` YouTube ad defusal, and Ad Shield toggles/tabs across the Abstract, Section 1.3, popup caption, Section 5.1, Section 5.6 (retitled `Dual Inference Backends: Cloud AI and Local Ollama`), and Section 11 Conclusion.
+- **Recompiled Deliverable**: Recompiled [DarkSight_CSE400C_Report.pdf](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/DarkSight_CSE400C_Report.pdf) via `tectonic` (`TECTONIC_EXIT=0`, `39 pages`, `3,739,141` bytes, zero errors or warnings) and verified pages `1–39` visually (`Figure 1–15` cleanly renumbered).
+
+#### Report Revision Pass (ICPC 2027 Tool Demonstration Paper Submission)
+- Updated **Abstract** (p. 2), **Section 1.3 Project Scope and Objectives** (p. 6, adding a dedicated **Academic Publication Submission (ICPC 2027)** bullet and updating the prior ICSE target phrasing), and **Section 11 Conclusion** (p. 35) in `DarkSight_CSE400C_Report.tex` to highlight the submitted Tool Demonstration paper (*"DarkSight: A Browser Extension to Detect and Countermeasure Dark Patterns"*) at **The 35th IEEE/ACM International Conference on Program Comprehension (ICPC 2027)** (Dublin, Ireland, April 25–26, 2027; co-located with ICSE 2027) along with its demonstration video link (`https://youtu.be/QvUhCnfi37M`).
+- Recompiled [DarkSight_CSE400C_Report.pdf](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/DarkSight_CSE400C_Report.pdf) via `tectonic` (`TECTONIC_EXIT=0`, `39 pages`, `3,740,161` bytes, zero errors/warnings) and visually verified updated pages `2`, `6`, and `35`.
+
+#### Standalone Printable Front Matter PDF (Desktop Deliverable)
+- Generated standalone 3-page A4 printable front-matter document [DarkSight_Declaration_Acceptance_Acknowledgment.pdf](file:///C:/Users/mwtsf/Desktop/DarkSight_Declaration_Acceptance_Acknowledgment.pdf) (`15,359` bytes, compiled via `tectonic` with exit code `0`, unpaginated for physical insertion behind the cover page).
+- Includes:
+  1. **Declaration**: Custom EWU declaration signed by all four group members (`Miftahul Islam Tashfin 2022-3-60-034`, `Nipu Basher 2022-3-60-265`, `Mahbubur Rahman Ovi 2022-3-60-271`, `Muntasir Ahmed Rifat 2022-1-60-333`) and countersigned by supervisor **Proma Chowdhury** (`Lecturer`, CSE, EWU).
+  2. **Letter of Acceptance**: Project title *DarkSight: A Browser Extension to Detect and Countermeasure Dark Patterns*, with Board of Examiners signature blocks for **Proma Chowdhury** (Research Project Supervisor, Lecturer) and **Dr. Maheen Islam** (Chairperson, CSE, EWU).
+  3. **Acknowledgment**: Tailored EWU acknowledgment honoring **Proma Chowdhury**, parents, CSE Department, and friends.
+- Visually inspected all 3 pages and verified zero `Overfull \hbox` warnings.
+
+#### Report Revision Pass (Embedded Declaration, Letter of Acceptance, and Acknowledgment)
+- Inserted **Declaration** (p. 2), **Letter of Acceptance** (p. 3), and **Acknowledgment** (p. 4) directly after the cover page in `DarkSight_CSE400C_Report.tex` ahead of the **Abstract** (p. 5) and **Table of Contents** (pp. 6–7), indexing all three front-matter sections inside the Table of Contents.
+- Recompiled [DarkSight_CSE400C_Report.pdf](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/DarkSight_CSE400C_Report.pdf) via `tectonic` (`TECTONIC_EXIT=0`, `42 pages`, `3,743,634` bytes, zero errors or warnings) and visually inspected pages `1–42`.

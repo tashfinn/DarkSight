@@ -8,7 +8,7 @@
     "48": "logo/icon48.png",
     "128": "logo/icon128.png"
   },
-  "permissions": ["activeTab", "scripting", "storage", "declarativeNetRequest", "declarativeNetRequestWithHostAccess", "tabs", "webRequest"],
+  "permissions": ["activeTab", "storage", "declarativeNetRequest", "declarativeNetRequestWithHostAccess", "tabs", "webRequest"],
   "host_permissions": [
     "<all_urls>",
     "http://127.0.0.1:11434/*",
