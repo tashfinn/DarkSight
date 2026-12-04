@@ -55,3 +55,13 @@ DarkSight_Kaggle_Results_Report.md
 DarkSight_Methodology_Diagram.html
 DarkSight_Paper_Implementations.md
 DarkSight_Methodology*
+
+# Private: survey responses, demo video, presentation drafts (keep local only)
+*.xlsx
+*.mp4
+!web_accessible_resources/noop-1s.mp4
+paper resources/
+report_assets/
+*_slides.html
+*_Presentation_Scripts.html
+countermeasure_pipeline_diagram.html
