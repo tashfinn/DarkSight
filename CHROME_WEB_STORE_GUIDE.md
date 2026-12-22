@@ -7,7 +7,7 @@ This guide contains everything you need to publish or update **DarkSight v1.5.2*
 ## 📦 Step 1: Your Ready-to-Upload ZIP File
 
 Your clean, production-grade package is compiled and ready:
-- **Location:** [`dist/darksight-v1.5.2.zip`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/dist/darksight-v1.5.2.zip) (also copied to Desktop when packaged for fast upload)
+- **Location:** [`dist/darksight-v1.5.2.zip`](dist/darksight-v1.5.2.zip) (also copied to Desktop when packaged for fast upload)
 - **Size:** ~1.46 MB (clean Manifest V3 bundle, zero junk files)
 
 *(If you ever make code changes, run `powershell -ExecutionPolicy Bypass -File package.ps1` to rebuild it).*
@@ -167,14 +167,14 @@ https://raw.githubusercontent.com/tashfinn/DarkSight/main/PRIVACY_POLICY.md
 Upload the required images in the **Store Listing** tab:
 
 1. **Store Icon (128x128 PNG):**
-   - File: [`logo/icon128.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/logo/icon128.png)
+   - File: [`logo/icon128.png`](logo/icon128.png)
 2. **Screenshots (1280x800 or 640x400 PNG/JPEG, 1 to 5 screenshots):**
    Recommended screenshots ready in the project:
-   - Screenshot 1: [`test_screenshots/screenshot_amazon_offers.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/test_screenshots/screenshot_amazon_offers.png) *(Shows Amazon deal & urgency pattern detection)*
-   - Screenshot 2: [`assets/Daraz_result.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/assets/Daraz_result.png) *(Shows e-commerce live pattern highlights)*
-   - Screenshot 3: [`assets/AliExpress_result.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/assets/AliExpress_result.png) *(Shows AliExpress countdown & social proof detection)*
-   - Screenshot 4: [`assets/Booking_result.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/assets/Booking_result.png) *(Shows booking scarcity patterns)*
-   - Screenshot 5: [`assets/real_metaphor_detection_countermeasure.png`](file:///d:/Work/PROJECTS/CSE400%20%5BCAPSTONE%5D/DarkSight/assets/real_metaphor_detection_countermeasure.png) *(Shows countermeasure protection)*
+   - Screenshot 1: [`test_screenshots/screenshot_amazon_offers.png`](test_screenshots/screenshot_amazon_offers.png) *(Shows Amazon deal & urgency pattern detection)*
+   - Screenshot 2: [`assets/Daraz_result.png`](assets/Daraz_result.png) *(Shows e-commerce live pattern highlights)*
+   - Screenshot 3: [`assets/AliExpress_result.png`](assets/AliExpress_result.png) *(Shows AliExpress countdown & social proof detection)*
+   - Screenshot 4: [`assets/Booking_result.png`](assets/Booking_result.png) *(Shows booking scarcity patterns)*
+   - Screenshot 5: [`assets/real_metaphor_detection_countermeasure.png`](assets/real_metaphor_detection_countermeasure.png) *(Shows countermeasure protection)*
 
 ---
 

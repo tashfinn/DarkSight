@@ -4,7 +4,7 @@
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $scriptRoot = $PSScriptRoot
-if (-not $scriptRoot) { $scriptRoot = "d:\Work\PROJECTS\CSE400 [CAPSTONE]\DarkSight" }
+if (-not $scriptRoot) { $scriptRoot = (Get-Location).Path }
 
 $manifestPath = Join-Path $scriptRoot "manifest.json"
 if (-not (Test-Path -LiteralPath $manifestPath)) {
