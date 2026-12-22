@@ -65,3 +65,6 @@ report_assets/
 *_slides.html
 *_Presentation_Scripts.html
 countermeasure_pipeline_diagram.html
+
+# Internal work log (keep local only)
+PROJECT_LOG.md
